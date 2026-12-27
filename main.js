@@ -3,20 +3,17 @@ const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
 const panel = document.querySelector('#panel');
 const stage = document.querySelector('.stage');
-const images = [...stage.querySelectorAll('[data-title]')];
+const images = [...stage.querySelectorAll('img')];
 const full = document.querySelector('#full');
 const lighting = [...document.querySelectorAll('[data-photo]')];
-const projects = [...document.querySelectorAll('.project')];
-const filters = [...document.querySelectorAll('[data-filter]')];
-const caption = document.querySelector('#caption');
-const selectedWork = document.querySelector('#selected-work');
-let viewerItems = null;
-let viewerIndex = 0;
+let lightingIndex = null;
 const labels = {
   photos: 'Наши работы',
   types: 'Виды освещения',
+  steps: 'Как работаем',
   measure: 'Бесплатный замер',
-  price: 'Обсудить цену'
+  price: 'Узнать стоимость',
+  contact: 'Контакты'
 };
 let current = 0;
 const playback = document.querySelector('#playback');
@@ -33,16 +30,10 @@ const marks = images.map(() => {
 });
 let clock;
 let pointerDown = false;
-let heroVisible = true;
-const observer = new IntersectionObserver(([entry]) => {
-  heroVisible = entry.isIntersecting;
-  schedule();
-});
-observer.observe(stage);
 
 // One clock keeps the visible progress and the change of picture in sync.
 function schedule() {
-  const playing = rotating && heroVisible && !pointerDown && !document.hidden && !panel.open &&
+  const playing = rotating && !pointerDown && !document.hidden && !panel.open &&
     !nav.classList.contains('open');
   description.setAttribute('aria-live', playing ? 'off' : 'polite');
   if (!clock) return;
@@ -75,7 +66,6 @@ function setPlayback(enabled) {
 
 playback.addEventListener('click', () => setPlayback(!rotating));
 motion.addEventListener('change', () => {
-  endOpening();
   clearMotion();
   setPlayback(false);
 });
@@ -85,30 +75,9 @@ document.querySelector('.gallery').addEventListener('focusin', event => {
 });
 
 function endOpening() {
-  document.body.classList.remove('opening', 'lighting');
+  document.body.classList.remove('opening');
 }
-
-stage.addEventListener('animationend', event => {
-  if (event.animationName === 'room-light' || event.animationName === 'wait-for-photo') endOpening();
-});
-
-async function startOpening() {
-  if (motion.matches || (location.hash && location.hash !== '#top')) return endOpening();
-  try {
-    const mask = stage.querySelector('.light-mask');
-    await images[0].decode();
-    // Give the preloaded overlay at most 150 ms after the photo is available.
-    const deadline = window.setTimeout(endOpening, 150);
-    await mask.decode();
-    window.clearTimeout(deadline);
-    if (!document.body.classList.contains('opening')) return;
-    document.body.classList.add('lighting');
-    window.setTimeout(endOpening, 1100);
-  } catch {
-    endOpening();
-  }
-}
-startOpening();
+window.setTimeout(endOpening, 1300);
 
 function setMenu(open) {
   if (open === nav.classList.contains('open')) return;
@@ -183,45 +152,37 @@ function showImage(index, automatic = false, offset = 0) {
   startInterval();
 }
 
-let photoFade;
 function updateViewer() {
-  const item = viewerItems ? viewerItems[viewerIndex] : images[current];
-  const changing = panel.open && full.src !== item.src;
-  full.src = item.src;
-  full.alt = item.alt;
-  caption.textContent = viewerItems ? item.title : item.dataset.title;
-  photoFade?.cancel();
-  if (changing && !motion.matches) {
-    photoFade = full.animate({opacity:[.55,1]}, {duration:200,easing:'ease-out'});
-  }
+  const detail = lighting[lightingIndex];
+  const room = images[current];
+  full.src = detail ? detail.dataset.photo : room.src;
+  full.alt = detail ? detail.textContent : room.alt;
+  document.querySelector('#caption').textContent = detail ? detail.textContent : room.dataset.title;
 }
 
 function moveBy(step) {
-  if (panel.open && viewerItems) {
-    viewerIndex = (viewerIndex + step + viewerItems.length) % viewerItems.length;
+  if (panel.open && lightingIndex !== null) {
+    lightingIndex = (lightingIndex + step + lighting.length) % lighting.length;
     updateViewer();
   } else {
     showImage(current + step);
   }
 }
 
-function openPanel(key, collection = null, index = 0) {
+function openPanel(key, detailIndex = null) {
   if (nav.classList.contains('open')) {
     setMenu(false);
     menu.focus();
   }
   panel.dataset.active = key;
-  selectedWork.hidden = true;
-  viewerItems = collection;
-  viewerIndex = index;
-  document.querySelector('#panel-title').textContent = collection === lightingPhotos ? labels.types : labels[key];
+  lightingIndex = detailIndex;
+  document.querySelector('#panel-title').textContent = detailIndex === null ? labels[key] : labels.types;
   panel.querySelectorAll('[data-pane]').forEach(pane => {
     pane.hidden = pane.dataset.pane !== key;
   });
   if (key === 'photos') updateViewer();
   if (!panel.open) panel.showModal();
   schedule();
-  panel.scrollTop = 0;
   panel.querySelector('.close').focus();
 }
 
@@ -240,93 +201,15 @@ document.querySelectorAll('[data-view]').forEach(button => {
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => openPanel(button.dataset.view));
 });
-const lightingPhotos = lighting.map(button => ({
-  src: button.dataset.photo, title: button.textContent, alt: button.textContent
-}));
 lighting.forEach((button, index) => {
-  button.addEventListener('click', () => openPanel('photos', lightingPhotos, index));
+  button.addEventListener('click', () => openPanel('photos', index));
 });
-
-const mobile = window.matchMedia('(max-width: 760px)');
-const moreWorks = document.querySelector('#more-works');
-const previewCount = () => mobile.matches ? 2 : 4;
-let selection = projects;
-let expanded = false;
-
-// Reveal once, without hiding content before JS or during a fast scroll.
-const reveals = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    reveals.unobserve(entry.target);
-    if (!motion.matches) entry.target.classList.add('seen');
-  }
-});
-projects.forEach(project => reveals.observe(project.querySelector('.frame')));
-reveals.observe(document.querySelector('.terms ul'));
-
-function renderProjects() {
-  const limit = previewCount();
-  const compact = selection.length > limit;
-  const shown = compact && !expanded ? selection.slice(0, limit) : selection;
-  projects.forEach(button => {
-    button.hidden = !shown.includes(button);
-  });
-  moreWorks.hidden = !compact;
-  moreWorks.setAttribute('aria-expanded', expanded);
-  moreWorks.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать все работы';
-  document.querySelector('#filter-status').textContent =
-    'Показано фотографий: ' + shown.length + ' из ' + selection.length;
-}
-
-moreWorks.addEventListener('click', () => {
-  expanded = !expanded;
-  renderProjects();
-  if (expanded) {
-    const firstNew = selection[previewCount()];
-    firstNew.focus({preventScroll:true});
-    firstNew.scrollIntoView({block:'nearest'});
-  } else {
-    moreWorks.scrollIntoView({block:'end'});
-  }
-});
-mobile.addEventListener('change', renderProjects);
-renderProjects();
-
-filters.forEach(filter => {
-  filter.addEventListener('click', () => {
-    if (filter.getAttribute('aria-pressed') === 'true') return;
-    filters.forEach(button => button.setAttribute('aria-pressed', button === filter));
-    const kind = filter.dataset.filter;
-    selection = kind === 'all' ? projects : projects.filter(item => item.dataset.kind === kind);
-    expanded = false;
-    renderProjects();
-  });
-});
-
-projects.forEach(button => {
-  button.addEventListener('click', () => {
-    // The full viewer includes the entire selection, even when the preview is short.
-    const photos = selection.map(item => {
-      const {src, alt} = item.querySelector('img');
-      return {src, alt, title:item.querySelector('.project-title').textContent};
-    });
-    openPanel('photos', photos, selection.indexOf(button));
-  });
-});
-
-document.querySelector('#quote').addEventListener('click', () => {
-  document.querySelector('#example').src = full.src;
-  document.querySelector('#example-title').textContent = caption.textContent;
-  openPanel('price');
-  selectedWork.hidden = false;
-});
-
 document.querySelectorAll('[data-step]').forEach(button => {
   button.addEventListener('click', () => moveBy(Number(button.dataset.step)));
 });
 
 document.addEventListener('keydown', event => {
-  if ((!panel.open && (!heroVisible || event.target.closest('#works'))) || event.altKey || event.ctrlKey || event.metaKey ||
+  if (event.altKey || event.ctrlKey || event.metaKey ||
       (panel.open && panel.dataset.active !== 'photos') || nav.classList.contains('open')) return;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
@@ -406,121 +289,3 @@ enableSwipe(stage);
 enableSwipe(full);
 setPlayback(rotating);
 showImage(0);
-
-// Demo rates in rubles. Confirm with Fanis before launch.
-const rates = { ceiling: 1000, spots: 500, pendants: 800, strips: 2000 };
-const calculator = document.querySelector('#calculator');
-const dimensions = document.querySelector('#dimensions');
-const amount = document.querySelector('#amount');
-const fmt = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 4}).format;
-const money = value => fmt(Math.round(value * 100) / 100) + ' ₽';
-document.querySelector('#demo-rate').textContent = fmt(rates.ceiling);
-
-const lights = [...calculator.querySelectorAll('.light-row')].map(row => {
-  const input = row.querySelector('input');
-  const price = rates[input.id];
-  const unit = input.id === 'strips' ? 'м' : 'шт.';
-  const controls = row.querySelectorAll('button');
-  controls.forEach(button => button.addEventListener('click', () => {
-    const value = Number(input.value.replace(',', '.')) || 0;
-    const delta = Number(button.dataset.change) * (unit === 'м' ? 0.5 : 1);
-    input.value = fmt(Math.max(0, Math.min(999, value + delta)));
-    recalculate();
-  }));
-  input.addEventListener('blur', () => {
-    if (!input.value.trim()) input.value = '0';
-    recalculate();
-  });
-  return {input, price, unit, controls, hint:row.querySelector('small')};
-});
-
-function readValue(field, min, max) {
-  const raw = field.value.trim().replace(',', '.');
-  const value = Number(raw);
-  const pattern = field.inputMode === 'numeric' ? /^\d+$/ : /^\d+(\.\d{0,2})?$/;
-  const valid = (pattern.test(raw) || (!raw && min === 0)) && value >= min && value <= max;
-  field.setAttribute('aria-invalid', String(!valid));
-  return valid ? value : NaN;
-}
-
-const fields = [...calculator.querySelectorAll('input')];
-const roomList = calculator.querySelector('#rooms');
-const removeRoom = calculator.querySelector('#remove-room');
-const rooms = [];
-let activeRoom;
-
-function selectRoom(room) {
-  activeRoom = room;
-  for (const item of rooms) item.button.setAttribute('aria-pressed', String(item === room));
-  fields.forEach((field, i) => field.value = room.values[i]);
-  recalculate();
-}
-
-function addRoom() {
-  const button = document.createElement('button');
-  const room = {
-    button,
-    values: fields.map(field => {
-      if (!rooms.length) return field.value;
-      return field.closest('.counter') ? '0' : '';
-    })
-  };
-  rooms.push(room);
-  roomList.append(button);
-  button.addEventListener('click', () => selectRoom(room));
-  roomList.hidden = removeRoom.hidden = rooms.length === 1;
-  selectRoom(room);
-  if (rooms.length > 1) fields[0].focus();
-}
-
-removeRoom.addEventListener('click', () => {
-  const index = rooms.indexOf(activeRoom);
-  activeRoom.button.remove();
-  rooms.splice(index, 1);
-  roomList.hidden = removeRoom.hidden = rooms.length === 1;
-  selectRoom(rooms[index] || rooms[index - 1]);
-  fields[0].focus();
-});
-
-function recalculate() {
-  const length = readValue(calculator.querySelector('#length'), 0.01, 1000);
-  const width = readValue(calculator.querySelector('#width'), 0.01, 1000);
-  const area = length * width;
-  let total = area * rates.ceiling;
-  for (const {input, price, unit, controls, hint} of lights) {
-    const quantity = readValue(input, 0, 999);
-    controls[0].disabled = quantity === 0;
-    controls[1].disabled = quantity === 999;
-    hint.textContent = Number.isNaN(quantity)
-      ? (unit === 'м' ? 'От 0 до 999 м' : 'Целое число от 0 до 999')
-      : money(price) + '/' + unit + (quantity ? ' · +' + money(price * quantity) : '');
-    total += quantity * price;
-  }
-  Object.assign(activeRoom, {
-    values: fields.map(field => field.value),
-    area, perimeter: 2 * (length + width), total
-  });
-  let sum = 0, square = 0, perimeter = 0;
-  rooms.forEach((room, index) => {
-    const price = Number.isFinite(room.total) ? money(room.total) : '—';
-    room.button.textContent = 'Комната ' + (index + 1) + ' · ' + price;
-    sum += room.total;
-    square += room.area;
-    perimeter += room.perimeter;
-  });
-  const invalid = rooms.findIndex(room => !Number.isFinite(room.total));
-  if (invalid !== -1) {
-    dimensions.textContent = !area ? 'Введите длину и ширину от 0,01 до 1 000 м.'
-      : !Number.isFinite(total) ? 'Проверьте параметры освещения.'
-      : 'Проверьте данные комнаты № ' + (invalid + 1) + '.';
-    amount.textContent = '';
-    return;
-  }
-  dimensions.textContent = rooms.length > 1
-    ? 'Итого по квартире · ' + fmt(square) + ' м²'
-    : fmt(square) + ' м² · Периметр ' + fmt(perimeter) + ' м';
-  amount.textContent = '≈ ' + money(sum);
-}
-calculator.addEventListener('input', recalculate);
-calculator.querySelector('#add-room').addEventListener('click', addRoom);
-addRoom();
