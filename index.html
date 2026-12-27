@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/ceiling-light.svg" media="(prefers-reduced-motion: no-preference)">
-  <link rel="stylesheet" href="style.css?v=15">
-  <script defer src="main.js?v=15"></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script defer src="main.js?v=16"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -121,6 +121,7 @@
     <section class="extra" id="calculator" aria-labelledby="calc-heading">
       <h2 id="calc-heading">Рассчитайте <span>свой потолок</span></h2>
       <div class="inputs">
+        <div id="rooms" role="group" aria-label="Выберите комнату" hidden></div>
         <label>Длина, м<input id="length" inputmode="decimal" value="5"></label>
         <label>Ширина, м<input id="width" inputmode="decimal" value="4"></label>
         <div class="lighting-options">
@@ -148,6 +149,10 @@
               <button data-change="1" aria-label="Увеличить — световые линии">+</button>
             </div>
           </div>
+        </div>
+        <div class="room-actions">
+          <button id="add-room">＋ Добавить комнату</button>
+          <button id="remove-room" hidden>Удалить комнату</button>
         </div>
       </div>
       <div class="estimate">

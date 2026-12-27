@@ -443,6 +443,45 @@ function readValue(field, min, max) {
   return valid ? value : NaN;
 }
 
+const fields = [...calculator.querySelectorAll('input')];
+const roomList = calculator.querySelector('#rooms');
+const removeRoom = calculator.querySelector('#remove-room');
+const rooms = [];
+let activeRoom;
+
+function selectRoom(room) {
+  activeRoom = room;
+  for (const item of rooms) item.button.setAttribute('aria-pressed', String(item === room));
+  fields.forEach((field, i) => field.value = room.values[i]);
+  recalculate();
+}
+
+function addRoom() {
+  const button = document.createElement('button');
+  const room = {
+    button,
+    values: fields.map(field => {
+      if (!rooms.length) return field.value;
+      return field.closest('.counter') ? '0' : '';
+    })
+  };
+  rooms.push(room);
+  roomList.append(button);
+  button.addEventListener('click', () => selectRoom(room));
+  roomList.hidden = removeRoom.hidden = rooms.length === 1;
+  selectRoom(room);
+  if (rooms.length > 1) fields[0].focus();
+}
+
+removeRoom.addEventListener('click', () => {
+  const index = rooms.indexOf(activeRoom);
+  activeRoom.button.remove();
+  rooms.splice(index, 1);
+  roomList.hidden = removeRoom.hidden = rooms.length === 1;
+  selectRoom(rooms[index] || rooms[index - 1]);
+  fields[0].focus();
+});
+
 function recalculate() {
   const length = readValue(calculator.querySelector('#length'), 0.01, 1000);
   const width = readValue(calculator.querySelector('#width'), 0.01, 1000);
@@ -457,10 +496,31 @@ function recalculate() {
       : money(price) + '/' + unit + (quantity ? ' · +' + money(price * quantity) : '');
     total += quantity * price;
   }
-  dimensions.textContent = area
-    ? fmt(area) + ' м² · Периметр ' + fmt(2 * (length + width)) + ' м'
-    : 'Введите длину и ширину от 0,01 до 1 000 м.';
-  amount.textContent = Number.isFinite(total) ? '≈ ' + money(total) : '';
+  Object.assign(activeRoom, {
+    values: fields.map(field => field.value),
+    area, perimeter: 2 * (length + width), total
+  });
+  let sum = 0, square = 0, perimeter = 0;
+  rooms.forEach((room, index) => {
+    const price = Number.isFinite(room.total) ? money(room.total) : '—';
+    room.button.textContent = 'Комната ' + (index + 1) + ' · ' + price;
+    sum += room.total;
+    square += room.area;
+    perimeter += room.perimeter;
+  });
+  const invalid = rooms.findIndex(room => !Number.isFinite(room.total));
+  if (invalid !== -1) {
+    dimensions.textContent = !area ? 'Введите длину и ширину от 0,01 до 1 000 м.'
+      : !Number.isFinite(total) ? 'Проверьте параметры освещения.'
+      : 'Проверьте данные комнаты № ' + (invalid + 1) + '.';
+    amount.textContent = '';
+    return;
+  }
+  dimensions.textContent = rooms.length > 1
+    ? 'Итого по квартире · ' + fmt(square) + ' м²'
+    : fmt(square) + ' м² · Периметр ' + fmt(perimeter) + ' м';
+  amount.textContent = '≈ ' + money(sum);
 }
 calculator.addEventListener('input', recalculate);
-recalculate();
+calculator.querySelector('#add-room').addEventListener('click', addRoom);
+addRoom();

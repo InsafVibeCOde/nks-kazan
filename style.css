@@ -445,3 +445,16 @@ footer div {gap:16px;flex-wrap:wrap}
   .counter input {width:50px;font-size:16px}
   .light-row small {font-size:13px}
 }
+
+#rooms:not([hidden]),.room-actions {
+  grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;
+}
+#rooms button,.room-actions button {min-height:44px;color:var(--muted);font-size:16px}
+#rooms button {border-bottom:2px solid transparent;font-variant-numeric:tabular-nums}
+#rooms button[aria-pressed=true] {color:var(--accent);border-color:currentColor}
+.room-actions {justify-content:space-between;border-top:1px solid var(--hair);margin-top:-12px;padding-top:6px}
+#add-room {color:var(--accent)}
+#remove-room {font-size:14px}
+@media(hover:hover) {
+  #rooms button:hover,.room-actions button:hover {color:var(--ink)}
+}
