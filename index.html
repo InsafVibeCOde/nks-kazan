@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/ceiling-light.svg" media="(prefers-reduced-motion: no-preference)">
-  <link rel="stylesheet" href="style.css?v=14">
-  <script defer src="main.js?v=14"></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script defer src="main.js?v=15"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -123,11 +123,37 @@
       <div class="inputs">
         <label>Длина, м<input id="length" inputmode="decimal" value="5"></label>
         <label>Ширина, м<input id="width" inputmode="decimal" value="4"></label>
+        <div class="lighting-options">
+          <div class="light-row">
+            <label for="spots">Точечные светильники<small></small></label>
+            <div class="counter">
+              <button data-change="-1" aria-label="Уменьшить — точечные светильники">−</button>
+              <input id="spots" value="0" inputmode="numeric">
+              <button data-change="1" aria-label="Увеличить — точечные светильники">+</button>
+            </div>
+          </div>
+          <div class="light-row">
+            <label for="pendants">Люстры<small></small></label>
+            <div class="counter">
+              <button data-change="-1" aria-label="Уменьшить — люстры">−</button>
+              <input id="pendants" value="0" inputmode="numeric">
+              <button data-change="1" aria-label="Увеличить — люстры">+</button>
+            </div>
+          </div>
+          <div class="light-row">
+            <label for="strips">Световые линии,&nbsp;м<small></small></label>
+            <div class="counter">
+              <button data-change="-1" aria-label="Уменьшить — световые линии">−</button>
+              <input id="strips" value="0" inputmode="decimal">
+              <button data-change="1" aria-label="Увеличить — световые линии">+</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="estimate">
         <output id="dimensions" for="length width"></output>
-        <output id="amount" for="length width" aria-describedby="note"></output>
-        <p id="note"><strong>Пример по условной ставке <span id="demo-rate"></span> ₽/м².</strong> Без освещения и дополнительных работ. Точную цену уточните у Фаниса.</p>
+        <output id="amount" for="length width spots pendants strips" aria-describedby="note"></output>
+        <p id="note"><strong>Цены условные. Потолок — <span id="demo-rate"></span> ₽/м².</strong> В расчёте учтён монтаж освещения. Стоимость самих светильников и люстр уточняйте отдельно.</p>
       </div>
     </section>
 

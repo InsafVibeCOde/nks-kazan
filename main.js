@@ -407,34 +407,60 @@ enableSwipe(full);
 setPlayback(rotating);
 showImage(0);
 
-// Temporary demo rate in rubles per square metre. Confirm with Fanis before launch.
-const demoRate = 1000;
-document.querySelector('#demo-rate').textContent = new Intl.NumberFormat('ru-RU').format(demoRate);
+// Demo rates in rubles. Confirm with Fanis before launch.
+const rates = { ceiling: 1000, spots: 500, pendants: 800, strips: 2000 };
 const calculator = document.querySelector('#calculator');
-const fields = [...calculator.querySelectorAll('input')];
 const dimensions = document.querySelector('#dimensions');
 const amount = document.querySelector('#amount');
-const formatNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 4});
-function recalculate() {
-  const values = fields.map(field => {
-    const raw = field.value.trim().replace(',', '.');
-    const value = Number(raw);
-    const valid = /^\d+(\.\d{0,2})?$/.test(raw) &&
-      value > 0 && value <= 1000;
-    field.setAttribute('aria-invalid', String(!valid));
-    return valid ? value : NaN;
-  });
-  const [length, width] = values;
-  const area = length * width;
-  const fmt = value => formatNumber.format(value);
-  amount.textContent = '';
-  if (!area) {
-    dimensions.textContent = 'Введите длину и ширину от 0,01 до 1 000 м.';
-    return;
-  }
-  dimensions.textContent = fmt(area) + ' м² · Периметр ' + fmt(2 * (length + width)) + ' м';
-  amount.textContent = '≈ ' + fmt(Math.round(area * demoRate * 100) / 100) + ' ₽';
+const fmt = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 4}).format;
+const money = value => fmt(Math.round(value * 100) / 100) + ' ₽';
+document.querySelector('#demo-rate').textContent = fmt(rates.ceiling);
 
+const lights = [...calculator.querySelectorAll('.light-row')].map(row => {
+  const input = row.querySelector('input');
+  const price = rates[input.id];
+  const unit = input.id === 'strips' ? 'м' : 'шт.';
+  const controls = row.querySelectorAll('button');
+  controls.forEach(button => button.addEventListener('click', () => {
+    const value = Number(input.value.replace(',', '.')) || 0;
+    const delta = Number(button.dataset.change) * (unit === 'м' ? 0.5 : 1);
+    input.value = fmt(Math.max(0, Math.min(999, value + delta)));
+    recalculate();
+  }));
+  input.addEventListener('blur', () => {
+    if (!input.value.trim()) input.value = '0';
+    recalculate();
+  });
+  return {input, price, unit, controls, hint:row.querySelector('small')};
+});
+
+function readValue(field, min, max) {
+  const raw = field.value.trim().replace(',', '.');
+  const value = Number(raw);
+  const pattern = field.inputMode === 'numeric' ? /^\d+$/ : /^\d+(\.\d{0,2})?$/;
+  const valid = (pattern.test(raw) || (!raw && min === 0)) && value >= min && value <= max;
+  field.setAttribute('aria-invalid', String(!valid));
+  return valid ? value : NaN;
+}
+
+function recalculate() {
+  const length = readValue(calculator.querySelector('#length'), 0.01, 1000);
+  const width = readValue(calculator.querySelector('#width'), 0.01, 1000);
+  const area = length * width;
+  let total = area * rates.ceiling;
+  for (const {input, price, unit, controls, hint} of lights) {
+    const quantity = readValue(input, 0, 999);
+    controls[0].disabled = quantity === 0;
+    controls[1].disabled = quantity === 999;
+    hint.textContent = Number.isNaN(quantity)
+      ? (unit === 'м' ? 'От 0 до 999 м' : 'Целое число от 0 до 999')
+      : money(price) + '/' + unit + (quantity ? ' · +' + money(price * quantity) : '');
+    total += quantity * price;
+  }
+  dimensions.textContent = area
+    ? fmt(area) + ' м² · Периметр ' + fmt(2 * (length + width)) + ' м'
+    : 'Введите длину и ширину от 0,01 до 1 000 м.';
+  amount.textContent = Number.isFinite(total) ? '≈ ' + money(total) : '';
 }
 calculator.addEventListener('input', recalculate);
 recalculate();
