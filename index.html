@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/ceiling-light.svg" media="(prefers-reduced-motion: no-preference)">
-  <link rel="stylesheet" href="style.css?v=12">
-  <script defer src="main.js?v=12"></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script defer src="main.js?v=13"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -34,8 +34,10 @@
     <nav id="nav" aria-label="Основное меню">
       <a href="#works">Наши работы</a>
       <button data-view="types">Виды освещения</button>
-      <a href="#cost">Замер и цена</a>
-      <a href="#master">Контакты</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#cost">Замер</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
     </nav>
   </header>
   <main>
@@ -45,7 +47,7 @@
         <p>Цену фиксируем в договоре.</p>
         <div class="actions">
           <button class="primary" data-view="measure"><svg aria-hidden="true"><use href="#call"/></svg>Заказать бесплатный замер</button>
-          <button class="cost" data-view="price">Узнать стоимость</button>
+          <a class="cost" href="#calculator">Рассчитать потолок</a>
         </div>
       </div>
       <section class="gallery" aria-label="Наши работы" aria-roledescription="Галерея">
@@ -116,6 +118,20 @@
       </button>
     </section>
 
+    <section class="extra" id="calculator" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Рассчитайте <span>свой потолок</span></h2>
+      <div class="inputs">
+        <label>Длина, м<input id="length" inputmode="decimal" value="5"></label>
+        <label>Ширина, м<input id="width" inputmode="decimal" value="4"></label>
+        <label class="wide">Ваша цена за м², ₽<input id="rate" aria-describedby="note" inputmode="decimal" placeholder="Если знаете"></label>
+      </div>
+      <div class="estimate">
+        <output id="dimensions" for="length width"></output>
+        <output id="amount" for="length width rate"></output>
+        <p id="note">Пример для прямоугольной комнаты. Освещение и дополнительные работы в сумму не входят.</p>
+      </div>
+    </section>
+
     <section id="cost" aria-labelledby="cost-title">
       <div class="terms">
         <div>
@@ -154,13 +170,30 @@
         <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
       </a>
     </section>
+    <section class="extra" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Частые вопросы</h2>
+      <div class="answers">
+        <details><summary>Что нужно для расчёта по телефону?</summary><p>Назовите примерную площадь комнаты и расскажите, какой свет хотите. Если знаете только длину и ширину, введите их в <a href="#calculator">калькулятор</a>.</p></details>
+        <details><summary>Сколько стоит замер в Казани?</summary><p>Замер бесплатный. Позвоните Фанису, чтобы выбрать удобное время.</p></details>
+        <details><summary>Можно ли совместить люстру и световые линии?</summary><p>Да. В разделе <a href="#works">«Наши работы»</a> выберите «Световые линии». На одном из фото видно, как угловая линия сочетается с люстрой из колец.</p></details>
+        <details><summary>Может ли измениться сумма в договоре?</summary><p>Стоимость оговорённых работ фиксируем в договоре. Если понадобятся дополнительные работы, сначала согласуем их с вами.</p></details>
+        <details><summary>Кто убирает после монтажа?</summary><p>Мастера убирают за собой, когда заканчивают установку потолка.</p></details>
+      </div>
+      <a href="tel:+79869314220" class="primary"><svg aria-hidden="true"><use href="#call"/></svg>Задать вопрос</a>
+    </section>
   </main>
-  <footer>
+  <footer id="contacts">
     <div>
       <a class="brand" href="#top">
         <svg viewBox="0 0 52 40" aria-hidden="true"><use href="#mark"/></svg>
         <span>Натянем<br>как своим</span>
       </a>
+      <span class="city">Казань</span>
+      <a class="footer-phone" href="tel:+79869314220">+7 986 931-42-20</a>
+      <section class="channels" aria-label="Мессенджеры">
+        <small>Скоро можно будет написать</small>
+        <span>MAX</span><span>Telegram</span><span>WhatsApp</span>
+      </section>
       <a class="back-top" href="#top">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
@@ -172,7 +205,7 @@
       <div class="viewer-bar">
         <div class="viewer-info">
           <span id="caption" aria-live="polite"></span>
-          <button id="quote" class="cost">Узнать стоимость</button>
+          <button id="quote" class="cost">Обсудить цену</button>
         </div>
         <div class="arrows">
           <button data-step="-1" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>

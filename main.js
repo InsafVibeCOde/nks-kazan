@@ -16,7 +16,7 @@ const labels = {
   photos: 'Наши работы',
   types: 'Виды освещения',
   measure: 'Бесплатный замер',
-  price: 'Узнать стоимость'
+  price: 'Обсудить цену'
 };
 let current = 0;
 const playback = document.querySelector('#playback');
@@ -406,3 +406,36 @@ enableSwipe(stage);
 enableSwipe(full);
 setPlayback(rotating);
 showImage(0);
+
+// All dimensions and rates stay in this page.
+const calculator = document.querySelector('#calculator');
+const fields = [...calculator.querySelectorAll('input')];
+const dimensions = document.querySelector('#dimensions');
+const amount = document.querySelector('#amount');
+const formatNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 4});
+function recalculate() {
+  const values = fields.map((field, i) => {
+    const raw = field.value.trim().replace(',', '.');
+    const value = Number(raw);
+    const valid = (i === 2 && !raw) || (/^\d+(\.\d{0,2})?$/.test(raw) &&
+      value > 0 && value <= (i === 2 ? 1000000 : 1000));
+    field.setAttribute('aria-invalid', String(!valid));
+    return valid ? value : NaN;
+  });
+  const [length, width, rate] = values;
+  const area = length * width;
+  const fmt = value => formatNumber.format(value);
+  amount.textContent = '';
+  if (!area) {
+    dimensions.textContent = 'Введите длину и ширину от 0,01 до 1 000 м.';
+    return;
+  }
+  dimensions.textContent = fmt(area) + ' м² · Периметр ' + fmt(2 * (length + width)) + ' м';
+  if (Number.isNaN(rate)) {
+    dimensions.textContent += ' Укажите цену от 0,01 до 1 000 000 ₽.';
+  } else if (rate) {
+    amount.textContent = '≈ ' + fmt(Math.round(area * rate * 100) / 100) + ' ₽';
+  }
+}
+calculator.addEventListener('input', recalculate);
+recalculate();

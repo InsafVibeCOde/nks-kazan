@@ -377,3 +377,55 @@ footer .brand {font-size:clamp(16px,1.25vw,21px);color:var(--ink)}
   .master-call {font-size:clamp(23px,6.3vw,30px)}
   footer div {font-size:15px;padding-block:20px calc(20px + env(safe-area-inset-bottom))}
 }
+
+.actions a.cost {display:flex;align-items:center}
+@media(min-width:961px){
+  nav {width:auto;gap:clamp(10px,1.65vw,36px);margin:0}
+  nav :is(a,button) {font-size:clamp(14px,1.08vw,19px)}
+}
+.extra {max-width:1680px;margin:auto;padding:0 var(--edge);display:grid;grid-template-columns:46% 50%;justify-content:space-between;row-gap:28px}
+.extra::before {content:"";grid-column:1/-1;height:1px;background:var(--hair);margin-bottom:clamp(18px,4vw,68px)}
+.extra {padding-bottom:clamp(54px,6vw,110px)}
+.extra h2 {margin:0;font-size:clamp(40px,4.7vw,80px);letter-spacing:-.04em;line-height:1.08}
+.extra h2 span {display:block;color:var(--accent)}
+.inputs,.answers {grid-column:2;grid-row:2/4}
+.inputs {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-self:center}
+.inputs label {min-width:0;color:var(--muted)}
+.inputs input {display:block;width:100%;margin-top:10px;background:var(--deep);border:1px solid var(--hair);border-radius:3px;color:var(--ink);font:inherit;font-size:21px;padding:14px;outline-color:var(--accent)}
+.inputs input[aria-invalid=true] {border-color:#ffa793}
+.inputs input::placeholder {color:var(--muted);font-size:16px}
+.wide {grid-column:1/-1}
+.estimate {align-self:start}
+.estimate output {display:block;font-size:clamp(18px,1.55vw,26px);font-variant-numeric:tabular-nums}
+#amount:not(:empty) {color:var(--accent);font-size:clamp(30px,3vw,50px);margin-top:6px}
+.extra p {color:var(--muted);margin-top:12px;max-width:38ch;line-height:1.55;font-size:clamp(16px,1.15vw,20px)}
+.answers details {border-bottom:1px solid var(--hair)}
+.answers summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:54px;padding:1em 0;font-size:clamp(17px,1.45vw,24px);letter-spacing:-.02em}
+.answers summary::-webkit-details-marker {display:none}
+.answers summary::after {content:'+';color:var(--accent);font-size:1.35em;line-height:1}
+.answers [open] summary::after {content:'−'}
+.answers [open] summary,.answers a {color:var(--accent)}
+.answers p {max-width:52ch;margin:0 5% 22px 0}
+.answers a {text-decoration:underline;text-underline-offset:4px}
+#faq .primary {place-self:start;width:fit-content}
+#faq {grid-template-rows:auto auto 1fr}
+footer div {gap:16px;flex-wrap:wrap}
+.footer-phone {font-size:clamp(18px,1.6vw,26px);color:var(--ink);min-height:44px}
+.channels {display:flex;flex-wrap:wrap;gap:6px 17px;font-size:15px}
+.channels small {flex-basis:100%;color:var(--accent);font-size:14px}
+@media(max-width:960px){
+ footer div {display:grid;grid-template-columns:1fr auto}
+ .back-top {grid-column:2;grid-row:1;justify-self:end}
+ .city {grid-column:2;grid-row:2;justify-self:end}
+ .channels {grid-column:1/-1}
+}
+@media(max-width:760px){
+ .extra {display:flex;flex-direction:column;gap:24px;padding-bottom:44px}
+ .extra::before {margin-bottom:16px}
+ .extra h2 {font-size:clamp(36px,10vw,48px)}
+ .inputs {width:100%;gap:16px 12px}
+ .inputs input {font-size:18px;padding:12px}
+ #faq .primary {width:100%}
+ .channels {padding:16px 0 6px;border-top:1px solid var(--hair);gap:10px 18px}
+ footer div {gap:10px}
+}
