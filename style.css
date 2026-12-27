@@ -394,7 +394,7 @@ footer .brand {font-size:clamp(16px,1.25vw,21px);color:var(--ink)}
 .inputs input {display:block;width:100%;margin-top:10px;background:var(--deep);border:1px solid var(--hair);border-radius:3px;color:var(--ink);font:inherit;font-size:21px;padding:14px;outline-color:var(--accent)}
 .inputs input[aria-invalid=true] {border-color:#ffa793}
 .inputs input::placeholder {color:var(--muted);font-size:16px}
-.wide {grid-column:1/-1}
+#note strong {display:block;color:var(--ink);font-weight:600;margin-bottom:5px}
 .estimate {align-self:start}
 .estimate output {display:block;font-size:clamp(18px,1.55vw,26px);font-variant-numeric:tabular-nums}
 #amount:not(:empty) {color:var(--accent);font-size:clamp(30px,3vw,50px);margin-top:6px}

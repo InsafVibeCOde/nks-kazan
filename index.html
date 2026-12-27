@@ -10,8 +10,8 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/ceiling-light.svg" media="(prefers-reduced-motion: no-preference)">
-  <link rel="stylesheet" href="style.css?v=13">
-  <script defer src="main.js?v=13"></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script defer src="main.js?v=14"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -123,12 +123,11 @@
       <div class="inputs">
         <label>Длина, м<input id="length" inputmode="decimal" value="5"></label>
         <label>Ширина, м<input id="width" inputmode="decimal" value="4"></label>
-        <label class="wide">Ваша цена за м², ₽<input id="rate" aria-describedby="note" inputmode="decimal" placeholder="Если знаете"></label>
       </div>
       <div class="estimate">
         <output id="dimensions" for="length width"></output>
-        <output id="amount" for="length width rate"></output>
-        <p id="note">Пример для прямоугольной комнаты. Освещение и дополнительные работы в сумму не входят.</p>
+        <output id="amount" for="length width" aria-describedby="note"></output>
+        <p id="note"><strong>Пример по условной ставке <span id="demo-rate"></span> ₽/м².</strong> Без освещения и дополнительных работ. Точную цену уточните у Фаниса.</p>
       </div>
     </section>
 

@@ -407,22 +407,24 @@ enableSwipe(full);
 setPlayback(rotating);
 showImage(0);
 
-// All dimensions and rates stay in this page.
+// Temporary demo rate in rubles per square metre. Confirm with Fanis before launch.
+const demoRate = 1000;
+document.querySelector('#demo-rate').textContent = new Intl.NumberFormat('ru-RU').format(demoRate);
 const calculator = document.querySelector('#calculator');
 const fields = [...calculator.querySelectorAll('input')];
 const dimensions = document.querySelector('#dimensions');
 const amount = document.querySelector('#amount');
 const formatNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 4});
 function recalculate() {
-  const values = fields.map((field, i) => {
+  const values = fields.map(field => {
     const raw = field.value.trim().replace(',', '.');
     const value = Number(raw);
-    const valid = (i === 2 && !raw) || (/^\d+(\.\d{0,2})?$/.test(raw) &&
-      value > 0 && value <= (i === 2 ? 1000000 : 1000));
+    const valid = /^\d+(\.\d{0,2})?$/.test(raw) &&
+      value > 0 && value <= 1000;
     field.setAttribute('aria-invalid', String(!valid));
     return valid ? value : NaN;
   });
-  const [length, width, rate] = values;
+  const [length, width] = values;
   const area = length * width;
   const fmt = value => formatNumber.format(value);
   amount.textContent = '';
@@ -431,11 +433,8 @@ function recalculate() {
     return;
   }
   dimensions.textContent = fmt(area) + ' м² · Периметр ' + fmt(2 * (length + width)) + ' м';
-  if (Number.isNaN(rate)) {
-    dimensions.textContent += ' Укажите цену от 0,01 до 1 000 000 ₽.';
-  } else if (rate) {
-    amount.textContent = '≈ ' + fmt(Math.round(area * rate * 100) / 100) + ' ₽';
-  }
+  amount.textContent = '≈ ' + fmt(Math.round(area * demoRate * 100) / 100) + ' ₽';
+
 }
 calculator.addEventListener('input', recalculate);
 recalculate();
