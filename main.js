@@ -6,7 +6,12 @@ const stage = document.querySelector('.stage');
 const images = [...stage.querySelectorAll('img')];
 const full = document.querySelector('#full');
 const lighting = [...document.querySelectorAll('[data-photo]')];
-let lightingIndex = null;
+const projects = [...document.querySelectorAll('.project')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const caption = document.querySelector('#caption');
+const selectedWork = document.querySelector('#selected-work');
+let viewerItems = null;
+let viewerIndex = 0;
 const labels = {
   photos: 'Наши работы',
   types: 'Виды освещения',
@@ -30,10 +35,17 @@ const marks = images.map(() => {
 });
 let clock;
 let pointerDown = false;
+let heroVisible = true;
+const observer = new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  schedule();
+});
+observer.observe(stage);
+
 
 // One clock keeps the visible progress and the change of picture in sync.
 function schedule() {
-  const playing = rotating && !pointerDown && !document.hidden && !panel.open &&
+  const playing = rotating && heroVisible && !pointerDown && !document.hidden && !panel.open &&
     !nav.classList.contains('open');
   description.setAttribute('aria-live', playing ? 'off' : 'polite');
   if (!clock) return;
@@ -153,37 +165,39 @@ function showImage(index, automatic = false, offset = 0) {
 }
 
 function updateViewer() {
-  const detail = lighting[lightingIndex];
-  const room = images[current];
-  full.src = detail ? detail.dataset.photo : room.src;
-  full.alt = detail ? detail.textContent : room.alt;
-  document.querySelector('#caption').textContent = detail ? detail.textContent : room.dataset.title;
+  const item = viewerItems ? viewerItems[viewerIndex] : images[current];
+  full.src = item.src;
+  full.alt = item.alt;
+  caption.textContent = viewerItems ? item.title : item.dataset.title;
 }
 
 function moveBy(step) {
-  if (panel.open && lightingIndex !== null) {
-    lightingIndex = (lightingIndex + step + lighting.length) % lighting.length;
+  if (panel.open && viewerItems) {
+    viewerIndex = (viewerIndex + step + viewerItems.length) % viewerItems.length;
     updateViewer();
   } else {
     showImage(current + step);
   }
 }
 
-function openPanel(key, detailIndex = null) {
+function openPanel(key, collection = null, index = 0) {
   if (nav.classList.contains('open')) {
     setMenu(false);
     menu.focus();
   }
   panel.dataset.active = key;
-  lightingIndex = detailIndex;
-  document.querySelector('#panel-title').textContent = detailIndex === null ? labels[key] : labels.types;
+  selectedWork.hidden = true;
+  viewerItems = collection;
+  viewerIndex = index;
+  document.querySelector('#panel-title').textContent = collection === lightingPhotos ? labels.types : labels[key];
   panel.querySelectorAll('[data-pane]').forEach(pane => {
     pane.hidden = pane.dataset.pane !== key;
   });
   if (key === 'photos') updateViewer();
   if (!panel.open) panel.showModal();
   schedule();
-  panel.querySelector('.close').focus();
+  panel.scrollTop = 0;
+  panel.querySelector('.close').focus({preventScroll:true});
 }
 
 panel.querySelector('.close').addEventListener('click', () => panel.close());
@@ -201,15 +215,82 @@ document.querySelectorAll('[data-view]').forEach(button => {
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => openPanel(button.dataset.view));
 });
+const lightingPhotos = lighting.map(button => ({
+  src: button.dataset.photo, title: button.textContent, alt: button.textContent
+}));
 lighting.forEach((button, index) => {
-  button.addEventListener('click', () => openPanel('photos', index));
+  button.addEventListener('click', () => openPanel('photos', lightingPhotos, index));
 });
+
+const mobile = window.matchMedia('(max-width: 760px)');
+const moreWorks = document.querySelector('#more-works');
+const previewCount = () => mobile.matches ? 2 : 4;
+let selection = projects;
+let expanded = false;
+
+function renderProjects() {
+  const limit = previewCount();
+  const compact = selection === projects && selection.length > limit;
+  const shown = compact && !expanded ? selection.slice(0, limit) : selection;
+  projects.forEach(button => {
+    button.hidden = !shown.includes(button);
+  });
+  moreWorks.hidden = !compact;
+  moreWorks.setAttribute('aria-expanded', expanded);
+  moreWorks.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать все работы';
+  document.querySelector('#filter-status').textContent =
+    'Показано ' + shown.length + ' из ' + selection.length;
+}
+
+moreWorks.addEventListener('click', () => {
+  expanded = !expanded;
+  renderProjects();
+  if (expanded) {
+    const firstNew = selection[previewCount()];
+    firstNew.focus({preventScroll:true});
+    firstNew.scrollIntoView({block:'nearest'});
+  } else {
+    moreWorks.scrollIntoView({block:'end'});
+  }
+});
+mobile.addEventListener('change', renderProjects);
+renderProjects();
+
+filters.forEach(filter => {
+  filter.addEventListener('click', () => {
+    if (filter.getAttribute('aria-pressed') === 'true') return;
+    filters.forEach(button => button.setAttribute('aria-pressed', button === filter));
+    const kind = filter.dataset.filter;
+    selection = kind === 'all' ? projects : projects.filter(item => item.dataset.kind.split(' ').includes(kind));
+    expanded = false;
+    renderProjects();
+  });
+});
+
+projects.forEach(button => {
+  button.addEventListener('click', () => {
+    // The full viewer includes the entire selection, even when the preview is short.
+    const photos = selection.map(item => {
+      const {src, alt} = item.querySelector('img');
+      return {src, alt, title:item.querySelector('.project-title').textContent};
+    });
+    openPanel('photos', photos, selection.indexOf(button));
+  });
+});
+
+document.querySelector('#quote').addEventListener('click', () => {
+  document.querySelector('#example').src = full.src;
+  document.querySelector('#example-title').textContent = caption.textContent;
+  openPanel('price');
+  selectedWork.hidden = false;
+});
+
 document.querySelectorAll('[data-step]').forEach(button => {
   button.addEventListener('click', () => moveBy(Number(button.dataset.step)));
 });
 
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey ||
+  if ((!panel.open && (!heroVisible || event.target.closest('#works'))) || event.altKey || event.ctrlKey || event.metaKey ||
       (panel.open && panel.dataset.active !== 'photos') || nav.classList.contains('open')) return;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
