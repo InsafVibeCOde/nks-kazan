@@ -234,7 +234,7 @@ function renderProjects() {
   });
   moreWorks.hidden = !compact;
   moreWorks.setAttribute('aria-expanded', expanded);
-  moreWorks.querySelector('span').textContent = expanded ? 'Свернуть' : 'Показать все работы';
+  moreWorks.textContent = expanded ? 'Свернуть' : 'Показать все работы';
   document.querySelector('#filter-status').textContent =
     'Показано ' + shown.length + ' из ' + selection.length;
 }
