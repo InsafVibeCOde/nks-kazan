@@ -9,7 +9,6 @@ const lighting = [...document.querySelectorAll('[data-photo]')];
 const projects = [...document.querySelectorAll('.project')];
 const filters = [...document.querySelectorAll('[data-filter]')];
 const caption = document.querySelector('#caption');
-const selectedWork = document.querySelector('#selected-work');
 let viewerItems = null;
 let viewerIndex = 0;
 const labels = {
@@ -17,7 +16,7 @@ const labels = {
   types: 'Виды освещения',
   steps: 'Как работаем',
   measure: 'Бесплатный замер',
-  price: 'Узнать стоимость',
+  price: 'Обсудить цену',
   contact: 'Контакты'
 };
 let current = 0;
@@ -186,7 +185,6 @@ function openPanel(key, collection = null, index = 0) {
     menu.focus();
   }
   panel.dataset.active = key;
-  selectedWork.hidden = true;
   viewerItems = collection;
   viewerIndex = index;
   document.querySelector('#panel-title').textContent = collection === lightingPhotos ? labels.types : labels[key];
@@ -282,7 +280,6 @@ document.querySelector('#quote').addEventListener('click', () => {
   document.querySelector('#example').src = full.src;
   document.querySelector('#example-title').textContent = caption.textContent;
   openPanel('price');
-  selectedWork.hidden = false;
 });
 
 document.querySelectorAll('[data-step]').forEach(button => {
