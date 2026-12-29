@@ -15,8 +15,7 @@ const labels = {
   photos: 'Наши работы',
   types: 'Виды освещения',
   measure: 'Бесплатный замер',
-  price: 'Обсудить цену',
-  contact: 'Контакты'
+  price: 'Обсудить цену'
 };
 let current = 0;
 const playback = document.querySelector('#playback');
@@ -110,7 +109,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(max-width: 1150px)').addEventListener('change', () => setMenu(false));
 
 const statusText = document.querySelector('#status');
 const wrap = index => (index + images.length) % images.length;

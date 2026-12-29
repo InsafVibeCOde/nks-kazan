@@ -9,8 +9,9 @@
   <meta name="description" content="Натяжные потолки в Казани. Посмотрите наши работы в гостиных, кухнях и коридорах. Бесплатный замер. Цену фиксируем в договоре.">
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=21">
-  <script defer src="main.js?v=20"></script>
+  <link rel="stylesheet" href="style.css?v=22">
+  <script defer src="main.js?v=22"></script>
+  <script defer src="calculator.js?v=22"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,7 +39,9 @@
       <button data-view="types">Виды освещения</button>
       <a href="#master">О мастере</a>
       <a href="#process">Как работаем</a>
-      <button data-view="contact">Контакты</button>
+      <a href="#calculator" hidden>Калькулятор</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
     </nav>
   </header>
   <main>
@@ -153,7 +156,109 @@
         <button class="primary" data-view="measure">Заказать бесплатный замер</button>
       </div>
     </section>
+    <section id="calculator" aria-labelledby="calc-heading" hidden>
+      <div class="calc-inner">
+        <h2 id="calc-heading">Калькулятор потолка</h2>
+        <div class="inputs">
+          <div id="rooms" role="group" aria-label="Выберите комнату" hidden></div>
+          <div class="measure-mode">
+            <button id="by-area" aria-pressed="true">Площадь</button>
+            <button id="by-sides" aria-pressed="false">Длина и ширина</button>
+          </div>
+          <div class="sizes">
+            <label>Площадь, м²<input id="area" inputmode="decimal" value="20"></label>
+            <label hidden>Длина, м<input id="length" inputmode="decimal"></label>
+            <label hidden>Ширина, м<input id="width" inputmode="decimal"></label>
+            <span id="ceiling-rate"></span>
+          </div>
+          <div class="lighting-options">
+            <div class="light-row">
+              <label for="spots">Точечные светильники<small></small></label>
+              <div class="counter">
+                <button data-change="-1" aria-label="Уменьшить — точечные светильники">−</button>
+                <input id="spots" value="0" inputmode="numeric">
+                <button data-change="1" aria-label="Увеличить — точечные светильники">+</button>
+              </div>
+            </div>
+            <div class="light-row">
+              <label for="pendants">Люстры<small></small></label>
+              <div class="counter">
+                <button data-change="-1" aria-label="Уменьшить — люстры">−</button>
+                <input id="pendants" value="0" inputmode="numeric">
+                <button data-change="1" aria-label="Увеличить — люстры">+</button>
+              </div>
+            </div>
+            <div class="light-row">
+              <label for="strips">Световые линии,&nbsp;м<small></small></label>
+              <div class="counter">
+                <button data-change="-1" aria-label="Уменьшить — световые линии">−</button>
+                <input id="strips" value="0" inputmode="decimal">
+                <button data-change="1" aria-label="Увеличить — световые линии">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="room-actions">
+            <button id="add-room">Добавить комнату</button>
+            <button id="remove-room" hidden>Удалить комнату</button>
+          </div>
+        </div>
+        <div class="estimate">
+          <p id="calc-label">Примерная стоимость</p>
+          <output id="amount" for="area length width spots pendants strips" aria-labelledby="calc-label"></output>
+          <p id="dimensions" aria-live="polite"></p>
+          <p id="note">Цены для примера. Учитываем монтаж освещения. Сами светильники и&nbsp;люстры оплачиваются отдельно. Точную сумму назовём после замера.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="faq-inner">
+        <h2 id="faq-title">Частые вопросы</h2>
+        <details>
+          <summary>Как узнать стоимость до замера?</summary>
+          <p>Назовите Фанису длину и ширину комнаты, расскажите, сколько планируете светильников. По телефону он назовёт примерную цену. Точную сумму после бесплатного замера зафиксируем в&nbsp;договоре.</p>
+        </details>
+        <details>
+          <summary>Нужно ли выносить мебель?</summary>
+          <p>Для монтажа нужен доступ к&nbsp;стенам. На замере Фанис подскажет, что можно оставить на&nbsp;месте, а&nbsp;что лучше отодвинуть. Перед работой укроем мебель плёнкой.</p>
+        </details>
+        <details>
+          <summary>Будет ли пыль и кто уберёт после монтажа?</summary>
+          <p>При сверлении может появиться немного пыли. Чтобы её было меньше, используем перфоратор с&nbsp;пылесосом. После монтажа убираем за&nbsp;собой.</p>
+        </details>
+        <details>
+          <summary>Сколько времени займёт установка?</summary>
+          <p>Простой потолок с&nbsp;люстрой установим быстрее, чем потолок с&nbsp;треками и&nbsp;световыми линиями. На замере Фанис оценит объём работ и&nbsp;скажет, сколько времени понадобится.</p>
+        </details>
+        <details>
+          <summary>Сколько лет служит натяжной потолок?</summary>
+          <p>При бережном уходе потолок из&nbsp;ПВХ может служить больше 10&nbsp;лет. Срок зависит от полотна и&nbsp;условий в&nbsp;комнате. На монтаж мы даём отдельную гарантию.</p>
+        </details>
+        <details>
+          <summary>Как ухаживать за потолком?</summary>
+          <p>Пыль с&nbsp;плёнки ПВХ снимайте мягкой сухой салфеткой. Небольшое пятно протрите чуть влажной тканью без нажима. Жёсткие губки и&nbsp;чистящие порошки могут поцарапать полотно.</p>
+        </details>
+      </div>
+    </section>
   </main>
+  <footer id="contacts" aria-labelledby="contact-title">
+    <img class="contact-photo" src="images/angle.jpg" width="1280" height="961" loading="lazy" decoding="async" alt="">
+    <div class="contact-inner">
+      <h2 id="contact-title">Связаться с Фанисом</h2>
+      <a class="contact-phone" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
+        <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
+      </a>
+      <div class="chats" role="group" aria-label="Мессенджеры">
+        <span>WhatsApp</span>
+        <span>MAX</span>
+        <span>Telegram</span>
+      </div>
+      <div class="contact-base">
+        <span>Натянем как своим · Казань</span>
+        <a href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
   <dialog id="panel" aria-labelledby="panel-title">
     <button class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#x"/></svg></button>
     <h2 id="panel-title"></h2>
@@ -186,10 +291,6 @@
         <span id="example-title"></span>
       </div>
       <p>Назовите Фанису примерную площадь комнаты и расскажите, какое освещение хотите.</p>
-    </section>
-    <section data-pane="contact" hidden>
-      <p>Фанис, «Натянем как своим»<br>Натяжные потолки в Казани</p>
-      <p>По телефону можно обсудить стоимость и договориться о бесплатном замере.</p>
     </section>
     <a class="primary call" href="tel:+79869314220"><svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20</a>
   </dialog>
