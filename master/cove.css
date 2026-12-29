@@ -1,0 +1,38 @@
+/* A cove and a line of reflected light, like a section through the ceiling. */
+.cove {
+  --soffit:clamp(30px,3.3vw,58px);
+  position:relative;isolation:isolate;overflow:hidden;
+  color:#292520;
+  background:linear-gradient(90deg,#81746424,transparent 20%,transparent 76%,#8b795c1f),
+    linear-gradient(#f6dcab,#fef2da 23%,#eee6d9 62%,#e9e3d9);
+}
+.cove::before,.cove::after {content:"";position:absolute;inset:0 0 auto;z-index:-1}
+.cove::before {
+  height:var(--soffit);
+  background:linear-gradient(90deg,#ded9d0,#ece7df 40%,#ddd8ce);
+  border-bottom:1px solid #ffffff;
+  box-shadow:0 2px 2px #fff,0 5px 8px 3px #fffbe7,0 16px 34px 6px #ffde9b;
+}
+.cove::after {
+  height:calc(var(--soffit) + 4px);
+  background:linear-gradient(179deg,transparent 87%,#aa9b7d33 98%,#ffffff14 99%);
+}
+.cove-layout {
+  max-width:1680px;margin:auto;display:grid;grid-template-columns:46% 1fr;gap:6%;
+  align-items:center;
+  padding:calc(var(--soffit) + clamp(88px,8vw,135px)) var(--edge) clamp(72px,7.6vw,132px);
+}
+.cove #master-title {
+  font-size:clamp(42px,5.35vw,88px);letter-spacing:-.055em;line-height:1.05;
+  font-weight:430;margin:0;
+}
+.cove #master-title span {display:block;color:inherit;font:inherit;letter-spacing:inherit}
+.cove-copy {max-width:33em}
+.cove .master-call {margin-top:clamp(19px,1.8vw,36px);color:#674021}
+.cove-copy p:last-child {padding-top:1em;border-top:1px solid #46382045}
+@media(max-width:760px) {
+  .cove-layout {grid-template-columns:1fr;gap:0;padding:98px var(--gutter) 36px;max-width:35em}
+  .cove-heading {display:contents}
+  .cove #master-title {font-size:clamp(38px,11.3vw,62px);margin-bottom:.55em}
+  .cove .master-call {grid-row:3;justify-self:start;margin-top:14px}
+}

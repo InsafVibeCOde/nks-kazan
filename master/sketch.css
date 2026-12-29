@@ -1,0 +1,39 @@
+/* A drawing of the pendant from the kitchen, suspended from the top edge. */
+.sketch {
+  display:grid;grid-template-columns:47% 53%;position:relative;
+  background:#f2ede3;color:#29261f;overflow:hidden;
+  padding:0 var(--gutter);
+}
+.sketch-copy {padding:clamp(46px,4.6vw,85px) 0;max-width:34em}
+.sketch #master-title {
+  font-size:clamp(21px,1.76vw,32px);font-weight:530;
+  letter-spacing:-.025em;margin-bottom:clamp(24px,2vw,36px)
+}
+.sketch #master-title span {
+  display:block;margin-top:.14em;
+  font:400 clamp(80px,7.8vw,137px)/1 var(--display);color:var(--ink);letter-spacing:-.021em;
+}
+.sketch-copy p {max-width:45ch}
+.sketch .master-call {
+  margin-top:clamp(16px,1.75vw,32px);
+  border-bottom:1px solid currentColor;
+}
+.fixture {
+  width:100%;height:auto;align-self:start;
+  max-height:740px;object-fit:contain;object-position:top;
+}
+@media(min-width:761px) and (max-width:1080px){
+  .sketch {grid-template-columns:52% 48%}
+  .fixture {width:113%;margin-left:-4%}
+}
+@media(max-width:760px){
+  .sketch {display:block}
+  .sketch-copy {padding:clamp(42px,13vw,74px) 0 34px;margin:auto;max-width:32em}
+  .sketch #master-title {
+    font-size:clamp(18px,4.85vw,24px);
+    margin-bottom:clamp(35px,9.6vw,68px)
+  }
+  .sketch #master-title span {font-size:min(14.2vw,88px);margin-top:.12em}
+  .fixture {position:absolute;top:0;right:max(-1.5%,50% - 316px);width:min(45%,276px)}
+  .sketch .master-call {margin-top:16px}
+}

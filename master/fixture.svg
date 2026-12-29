@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 590" fill="none">
+  <defs>
+    <radialGradient id="glass" cx=".63" cy=".34" r=".74">
+      <stop stop-color="#fffef6"/>
+      <stop offset=".59" stop-color="#fff7d9"/>
+      <stop offset=".83" stop-color="#f9e2ac"/>
+      <stop offset="1" stop-color="#cdad80"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe399" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffeac1" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#ffe4a4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#4f3a27"/>
+      <stop offset=".24" stop-color="#bc9d6a"/>
+      <stop offset=".4" stop-color="#e7cf93"/>
+      <stop offset=".74" stop-color="#927649"/>
+      <stop offset="1" stop-color="#33291d"/>
+    </linearGradient>
+    <pattern id="lines" width="4.8" height="4.8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#59422d" opacity=".6" stroke-width=".65" d="M.7 0v5"/>
+    </pattern>
+    <g id="orb">
+      <circle r="108" fill="url(#glow)"/>
+      <path d="M-12-48v-4q2-3 12-3t12 3v4Z" fill="url(#brass)" stroke="#584126"/>
+      <circle r="50" fill="url(#glass)" stroke="#bc9867" stroke-width="1"/>
+      <path d="M-48 9A49 49 0 0 0-4 49C-32 39-45 11-34-34A49 49 0 0 0-48 9" fill="url(#lines)"/>
+      <path d="M21-40q13 8 18 21" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+    </g>
+    <path id="arms" d="M350 357V-10 M339 357c0-175-247-175-247 0v22 M361 357c0-200 237-200 237-13v23 M346 357c0-56-8-142-11-174-5-59-82-55-82-1v202 M354 357c0-78-8-155 6-179 22-37 75-17 75 17v163 M358 357c0-86-9-166 9-166 21 0 17 91 17 147"/>
+  </defs>
+  <!-- Thin construction lines around the black bent tubes. -->
+  <g stroke="#806644" stroke-width=".86" opacity=".55">
+    <path d="M39 356h615M26 417h634M68 226h210M228 141h248M193 506h177M92 205v307M253 117v424M435 128v329M598 195v295M350 55v456" stroke-dasharray="13 6 2 6"/>
+    <circle cx="215.5" cy="357" r="128" stroke-dasharray="121 6 6 6 165 6 6 6"/>
+    <path d="M102 356a113.5 113.5 0 0 1 227 0M367 335a112 116 0 0 1 225 0M231 438a78 78 0 0 1 65-67M70 415h44m-22-22v44M575 417h45M598 395v44" opacity=".72"/>
+    <path d="M92 494v42m506-48v48M75 523h539M84 531l16-16m145 16 16-16m329 16 16-16M54 211v225m-8-202 16-16m-16 207 16-16M41 226h47M236 141h-44m12-15v118m-8-95 16-16m-16 101 16-16"/>
+    <circle cx="92" cy="417" r="45"/>
+    <circle cx="253" cy="447" r="66"/>
+  </g>
+  <use href="#arms" stroke="#302d28" stroke-width="5.1"/>
+  <use href="#arms" stroke="#a3885f" stroke-width=".75" transform="translate(1.25 0)"/>
+  <path d="M332 354h36v12q-18 11-36 0Z" fill="#302d28"/>
+  <path d="M333 356h34v4h-34Z" fill="url(#brass)"/>
+  <use href="#orb" transform="translate(384 363) scale(.47)"/>
+  <use href="#orb" transform="translate(435 391) scale(.64)"/>
+  <use href="#orb" transform="translate(598 417) scale(.93)"/>
+  <use href="#orb" transform="translate(92 417) scale(.72)"/>
+  <use href="#orb" transform="translate(253 447) scale(1.18)"/>
+  <path fill="url(#lines)" d="M54 417a38 38 0 0 1 38-38v76a38 38 0 0 1-38-38Z" opacity=".58"/>
+</svg>
