@@ -1,8 +1,6 @@
 @font-face{font-family:Manrope;src:url("fonts/manrope-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Manrope;src:url("fonts/manrope-cyrillic.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
 
-@font-face{font-family:Prata;src:url("fonts/prata-cyrillic.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+2116}
-
 :root {
   --paper:#f7f6f3;
   --stone:#e9e7e2;
@@ -293,31 +291,71 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .viewer-info .cost {font-size:15px;justify-self:start}
 }
 
-/* The installer and the details of installation are separate reading levels. */
-#master {background:#f2ebe0}
+/* A cove and a line of reflected light, like a section through the ceiling. */
+#master {
+  --soffit:clamp(30px,3.3vw,58px);
+  position:relative;isolation:isolate;overflow:hidden;
+  color:#292520;
+  background:linear-gradient(90deg,#81746424,transparent 20%,transparent 76%,#8b795c1f),
+    linear-gradient(#f6dcab,#fef2da 23%,#eee6d9 62%,#e9e3d9);
+}
+#master::before,#master::after {content:"";position:absolute;inset:0 0 auto;z-index:-1}
+#master::before {
+  height:var(--soffit);
+  background:linear-gradient(90deg,#ded9d0,#ece7df 40%,#ddd8ce);
+  border-bottom:1px solid #ffffff;
+  box-shadow:0 2px 2px #fff,0 5px 8px 3px #fffbe7,0 16px 34px 6px #ffde9b;
+}
+#master::after {
+  height:calc(var(--soffit) + 4px);
+  background:linear-gradient(179deg,transparent 87%,#aa9b7d33 98%,#ffffff14 99%);
+}
 .master-layout {
-  max-width:1680px;margin:auto;display:grid;grid-template-columns:46% 1fr;
-  align-items:stretch;gap:clamp(42px,5.6vw,100px);padding:clamp(48px,4.8vw,84px) var(--edge)
+  max-width:1680px;margin:auto;display:grid;grid-template-columns:46% 1fr;gap:6%;
+  align-items:center;
+  padding:calc(var(--soffit) + clamp(88px,8vw,135px)) var(--edge) clamp(72px,7.6vw,132px);
 }
-.master-photo {position:relative;min-height:clamp(360px,33vw,560px);overflow:hidden}
-.master-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 58%}
-.introduction {max-width:49ch;align-self:center;font-size:clamp(17px,1.26vw,22px);line-height:1.55;letter-spacing:-.012em}
-#master-title,#process-title {margin:0;line-height:1.1;letter-spacing:-.04em;font-size:clamp(36px,4.05vw,68px);font-weight:490}
-#master-title {margin-bottom:.55em;font-size:clamp(34px,3.55vw,60px)}
-#master-title span {font:400 1.07em/1.1 Prata,Georgia,serif;letter-spacing:-.045em;color:#89471e}
-.introduction p {text-wrap:pretty}
-.introduction p + p {margin-top:.85em}
-.introduction p:last-of-type {font-weight:650}
+#master-title {
+  margin:0;font-size:clamp(42px,5.35vw,88px);font-weight:430;
+  letter-spacing:-.055em;line-height:1.05
+}
+#master-title span {display:block}
 .master-call {
-  display:inline-flex;align-items:center;min-height:48px;gap:.62em;
-  font-size:clamp(22px,1.82vw,30px);font-weight:600;letter-spacing:-.025em;margin-top:.9em
+  display:inline-flex;align-items:center;gap:.6em;min-height:46px;
+  margin-top:clamp(19px,1.8vw,36px);color:#674021;
+  font-size:clamp(20px,1.72vw,28px);font-weight:590;line-height:1.3;letter-spacing:-.025em
 }
-.master-call svg {width:1.76em;height:1.76em;background:var(--action);color:white;padding:.47em;border-radius:50%}
+.master-call svg {width:1em;height:1em;stroke-width:1.6}
+.master-call:active {opacity:.76}
+.introduction {max-width:33em}
+.introduction p {
+  font-size:clamp(16px,1.26vw,21px);line-height:1.56;
+  letter-spacing:-.012em;text-wrap:pretty
+}
+.introduction p + p {margin-top:.94em}
+.introduction p:last-child {padding-top:1em;border-top:1px solid #46382045;font-weight:660}
+@media(hover:hover) and (pointer:fine){
+  .master-call:hover {color:#82502e}
+}
+@media(max-width:760px){
+  .master-layout {
+    --gutter:max(6vw,env(safe-area-inset-left),env(safe-area-inset-right));
+    grid-template-columns:1fr;gap:0;max-width:35em;padding:98px var(--gutter) 36px
+  }
+  .master-heading {display:contents}
+  #master-title {font-size:clamp(38px,11.3vw,62px);margin-bottom:.55em}
+  .introduction p {font-size:clamp(16px,4.17vw,18px);line-height:1.48}
+  .master-call {grid-row:3;justify-self:start;margin-top:14px;font-size:21px}
+}
+
 #process {
   display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr;column-gap:6%;
   align-items:start;padding-bottom:calc(clamp(68px,7vw,120px) + env(safe-area-inset-bottom))
 }
-#process-title {max-width:9em}
+#process-title {
+  max-width:9em;margin:0;line-height:1.1;letter-spacing:-.04em;
+  font-size:clamp(36px,4.05vw,68px);font-weight:490
+}
 .conditions {grid-column:2;grid-row:1/3;margin:0;border-block:1px solid var(--hair)}
 .conditions > div {position:relative;padding:clamp(18px,1.55vw,27px) 0 clamp(18px,1.55vw,27px) clamp(44px,3.9vw,68px)}
 .conditions svg {position:absolute;left:0;width:1.26em;height:1.26em;stroke-width:1.45;color:var(--accent)}
@@ -328,32 +366,16 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 .conditions dd {max-width:59ch;text-wrap:pretty}
 .booking {margin-top:1em}
 .booking .primary {margin-top:1.5em}
-@media(hover:hover) and (pointer:fine){
-  .master-call:hover {color:var(--hover)}
-}
 @media(min-width:761px) and (max-width:960px){
-  .master-layout {grid-template-columns:41% 1fr;gap:4vw}
-  #master-title {font-size:4.35vw}
   #process {grid-template-columns:40% 1fr;column-gap:4%}
   .booking .primary {gap:.7em;font-size:15px;padding-inline:1em}
 }
 @media(max-width:760px){
-  .master-layout {display:flex;flex-direction:column;gap:28px;padding:0 0 40px}
-  .master-photo {min-height:0;aspect-ratio:1.95}
-  .introduction {align-self:start;margin-inline:var(--edge);font-size:17px;line-height:1.52}
-  #master-title,#process-title {font-size:clamp(30px,8.8vw,48px)}
-  #master-title {font-size:min(8.55vw,46px)}
-  .master-call {margin-top:14px}
   #process {display:block;padding-block:44px calc(45px + env(safe-area-inset-bottom))}
-  #process-title {max-width:none;margin-bottom:26px}
+  #process-title {max-width:none;margin-bottom:26px;font-size:clamp(30px,8.8vw,48px)}
   .conditions > div {padding-left:0}
   .conditions dt {display:flex;align-items:center;gap:12px;font-size:19px}
   .conditions svg {position:static}
   .booking {margin-top:28px}
   .booking .primary {margin-top:16px;width:100%}
-}
-@media(max-width:760px) and (max-height:680px) {
-  #master {scroll-margin-top:-17vw}
-  .introduction {font-size:16px}
-  .master-layout {gap:20px}
 }
