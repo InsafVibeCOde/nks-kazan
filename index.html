@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#f3f3f1">
   <title>Натяжные потолки в Казани — Натянем как своим</title>
   <meta name="description" content="Натяжные потолки в Казани. Посмотрите наши работы в гостиных, кухнях и коридорах. Бесплатный замер. Цену фиксируем в договоре.">
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
-  <link rel="stylesheet" href="style.css?v=18">
-  <script defer src="main.js?v=18"></script>
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script defer src="main.js?v=19"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -36,17 +37,17 @@
     <nav id="nav" aria-label="Основное меню">
       <a href="#works">Наши работы</a>
       <button data-view="types">Виды освещения</button>
-      <button data-view="steps">Как работаем</button>
       <a href="#master">О мастере</a>
+      <a href="#process">Как работаем</a>
       <button data-view="contact">Контакты</button>
     </nav>
   </header>
   <main>
     <div class="hero">
-      <h1><span>Натяжные</span> потолки <span>в Казани</span></h1>
+      <h1><span>Натяжные</span> потолки <span>в&nbsp;Казани</span></h1>
       <div class="offer">
-        <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.7 5.4v5.9c0 5.2 3.9 8.6 8.3 10.7 4.4-2.1 8.3-5.5 8.3-10.7V5.4Z"/><path d="m8 12 2.6 2.6 5.6-5.7"/></svg>Цену фиксируем в договоре.</p>
-        <button class="primary" data-view="measure"><svg aria-hidden="true"><use href="#call"/></svg>Заказать бесплатный замер</button>
+        <p>Цену фиксируем в договоре</p>
+        <button class="primary" data-view="measure">Заказать бесплатный замер<svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></button>
       </div>
       <section class="gallery" aria-label="Готовые интерьеры" aria-roledescription="Галерея">
         <button class="stage" data-view="photos" aria-label="Открыть фото целиком">
@@ -118,14 +119,48 @@
 
     <section id="master" aria-labelledby="master-title">
       <div class="master-layout">
-        <h2 id="master-title">Меня зовут <span>Фанис</span></h2>
-        <div class="introduction">
-          <p>У меня большой опыт монтажа натяжных потолков в&nbsp;Казани. Берусь и&nbsp;за&nbsp;простой белый потолок под люстру, и&nbsp;за&nbsp;премиальные проекты со&nbsp;световыми линиями и&nbsp;встроенными треками.</p>
-          <p>На замере подскажу, как лучше расположить свет и&nbsp;на&nbsp;чём можно сэкономить. За&nbsp;свою работу отвечаю лично.</p>
+        <div class="master-photo">
+          <img loading="lazy" decoding="async" src="images/track-wide.webp" width="2050" height="1153" alt="Два встроенных световых трека у окна в одной из работ Фаниса">
         </div>
-        <a class="master-call" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
-          <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
-        </a>
+        <div class="introduction">
+          <h2 id="master-title">Меня зовут Фанис</h2>
+          <p>Я давно занимаюсь натяжными потолками в&nbsp;Казани. Берусь и&nbsp;за&nbsp;простой белый потолок под люстру, и&nbsp;за&nbsp;премиальные проекты с&nbsp;треками и&nbsp;световыми линиями.</p>
+          <p>На замере вместе решим, где расположить светильники. Подскажу, за&nbsp;что стоит доплатить, а&nbsp;на&nbsp;чём можно сэкономить.</p>
+          <p>За свою работу отвечаю лично.</p>
+          <a class="master-call" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
+            <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <h2 id="process-title">Как мы работаем</h2>
+      <dl class="conditions">
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M6 3h13l6 6v18H6z M19 3v7h6 M10 13h6 M10 17h10 M10 21h5"/></svg>Цена по договору</dt>
+          <dd>Показываем, за&nbsp;что вы платите. Цену фиксируем в&nbsp;договоре, а&nbsp;дополнительные работы согласуем заранее.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M2 10 15 3 28 10 15 17z M2 15l13 7 13-7 M2 20l13 7 13-7"/></svg>Качественные материалы</dt>
+          <dd>Подбираем полотно и&nbsp;комплектующие под вашу комнату, освещение и&nbsp;бюджет.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M4 6h22v21H4z M10 3v6 M20 3v6 M4 12h22 M10 19l3 3 7-6"/></svg>Монтаж в срок</dt>
+          <dd>Согласуем с&nbsp;вами дату монтажа и&nbsp;заканчиваем работу в&nbsp;оговорённый срок.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M12 4Q13 15 23 16Q13 17 12 28Q11 17 1 16Q11 15 12 4Z M24 2v8 M20 6h8 M24 21v6 M21 24h6"/></svg>Без пыли и грязи</dt>
+          <dd>Мебель укрываем плёнкой, сверлим перфоратором с&nbsp;пылесосом. После монтажа убираем за&nbsp;собой.</dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M15 2 4 6v8q0 8 11 14 11-6 11-14V6Z M10 15l4 4 7-8"/></svg>Гарантия на работы</dt>
+          <dd>Даём гарантию на монтаж. По&nbsp;любым вопросам после установки звоните <a href="tel:+79869314220">Фанису</a>.</dd>
+        </div>
+      </dl>
+      <div class="booking">
+        <p>В Казани выезд на замер бесплатный.</p>
+        <button class="primary" data-view="measure">Заказать бесплатный замер<svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></button>
       </div>
     </section>
   </main>
@@ -151,11 +186,6 @@
       <button data-photo="images/track-wide.webp">Трековый свет<svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <button data-photo="images/wall.webp">Подсветка стены<svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <button data-photo="images/spot.webp">Точечный свет<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-    </section>
-    <section data-pane="steps" hidden>
-      <p>По телефону договариваемся о времени замера. В Казани замер бесплатный.</p>
-      <p>Цену фиксируем в договоре. Если понадобятся дополнительные работы, согласуем их с вами отдельно.</p>
-      <p>Мебель укрываем плёнкой. Чтобы было меньше пыли, используем перфоратор с пылесосом. После монтажа убираем за собой.</p>
     </section>
     <section data-pane="measure" hidden>
       <p>Позвоните, чтобы выбрать время замера в Казани.</p>

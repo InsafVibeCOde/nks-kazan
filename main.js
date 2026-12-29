@@ -14,7 +14,6 @@ let viewerIndex = 0;
 const labels = {
   photos: 'Наши работы',
   types: 'Виды освещения',
-  steps: 'Как работаем',
   measure: 'Бесплатный замер',
   price: 'Обсудить цену',
   contact: 'Контакты'
