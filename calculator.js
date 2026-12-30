@@ -79,6 +79,77 @@
     find(current.bySides ? '#length' : '#area').focus();
   });
 
+  // Indicative top view, not an installation drawing.
+  function drawPlan(area, valid) {
+    const canvas = find('.plan canvas');
+    const caption = find('.plan figcaption');
+    const ctx = canvas.getContext('2d');
+    const num = id => Number(current.values[id].replace(',', '.'));
+    const spots = num('spots'), pendants = num('pendants'), strips = num('strips');
+    const length = current.bySides ? num('length') : Math.sqrt(area * 1.6);
+    const width = current.bySides ? num('width') : area / length;
+    const dense = spots + pendants > 80 || strips > 16 * Math.max(length,width);
+    const message = !valid ? 'Проверьте параметры комнаты' : dense ? 'Слишком много элементов для схемы' : '';
+    canvas.hidden = !!message;
+    caption.textContent = message || 'Комната ' + (rooms.indexOf(current)+1) + ' · ' +
+      (current.bySides ? edit(length)+' × '+edit(width)+' м' : fmt(area)+' м²') + ' · Условная схема';
+    if (message) return;
+    canvas.setAttribute('aria-label', caption.textContent + '. Светильники: '+spots+', люстры: '+pendants+', линии: '+edit(strips)+' м');
+    ctx.clearRect(0,0,900,412);
+    const long = Math.max(length,width), short = Math.min(length,width);
+    const scale = Math.min(835/long,350/short,110);
+    const w = Math.max(118,long*scale), h = Math.max(78,short*scale);
+    ctx.save();
+    ctx.translate(450-w/2,206-h/2);
+    ctx.fillStyle='#f9f8f4';
+    ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle='#827665';
+    ctx.lineWidth=3;
+    ctx.strokeRect(-7,-7,w+14,h+14);
+    ctx.lineWidth=1.6;
+    ctx.strokeRect(0,0,w,h);
+    const rows = Math.ceil(strips/(long*.84));
+    let remaining = strips;
+    for (let i=0;i<rows;i++) {
+      const size = Math.min(remaining,long*.84);
+      remaining -= size;
+      const y = rows===1 ? h*.28 : h*(.26+.48*i/(rows-1));
+      ctx.fillStyle='#d79e45';
+      ctx.fillRect(w*.08,y-5,w*size/long,10);
+      ctx.fillStyle='#fff7d4';
+      ctx.fillRect(w*.08,y-2,w*size/long,4);
+    }
+    function circle(x,y,r,fill) {
+      ctx.beginPath();
+      ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=fill;
+      ctx.fill();
+      ctx.strokeStyle='#53422e';
+      ctx.lineWidth=2.4;
+      ctx.stroke();
+    }
+    for(let i=0;i<spots;i++){
+      const top = Math.ceil(spots/2);
+      const count = i<top ? top : spots-top;
+      const x=w*((i<top?i:i-top)+.5)/count;
+      const y=spots===1 && !pendants && !strips ? h/2 : h*(i < top ? .135 : .865);
+      circle(x,y,Math.min(11,w/count*.34,h*.085),'#ffe6a1');
+    }
+    for(let i=0;i<pendants;i++){
+      const x=w*(i+.5)/pendants, r=Math.min(28,w/pendants*.32,h*.18);
+      circle(x,h/2,r,'#fff3d4');
+      circle(x,h/2,r*.43,'#c89445');
+    }
+    if (!spots && !pendants && !strips) {
+      ctx.fillStyle='#6b5e4c';
+      ctx.font='500 40px Manrope, sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(fmt(area)+' м²', w/2,h/2,w*.8);
+    }
+    ctx.restore();
+  }
+
   function calculate() {
     const area = current.bySides
       ? read(find('#length'), 0.01, 100) * read(find('#width'), 0.01, 100)
@@ -98,6 +169,7 @@
     inputs.forEach(input => current.values[input.id] = input.value);
     current.area = area;
     current.total = Math.round(total);
+    drawPlan(area, Number.isFinite(total));
     let square = 0, sum = 0;
     rooms.forEach((room, index) => {
       const price = Number.isFinite(room.total) ? money(room.total) : '—';

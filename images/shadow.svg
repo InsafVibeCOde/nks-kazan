@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+ <defs>
+  <linearGradient id="wall" x2=".3" y2="1"><stop stop-color="#bcb4a8"/><stop offset="1" stop-color="#eee7dc"/></linearGradient>
+  <linearGradient id="plane" x2=".25" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#dedbd5"/></linearGradient>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h900v600H0z"/>
+ <path fill="#81786a" opacity=".42" d="M0 0h310v600H0z"/>
+ <path fill="#292620" d="M0 0h900v194L310 340 0 213z"/>
+ <path fill="url(#plane)" d="M0 0h900v178L310 322 0 196z"/>
+ <path fill="none" stroke="#574637" stroke-width="2" d="M555 272v130h54"/>
+ <circle cx="555" cy="272" r="6" fill="#fff"/>
+ <text x="625" y="411" font-size="26" fill="#372b21" font-family="Arial,sans-serif">Теневой зазор</text>
+</svg>

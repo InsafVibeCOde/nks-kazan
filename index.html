@@ -9,9 +9,9 @@
   <meta name="description" content="Натяжные потолки в Казани. Посмотрите наши работы в гостиных, кухнях и коридорах. Бесплатный замер. Цену фиксируем в договоре.">
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=22">
-  <script defer src="main.js?v=22"></script>
-  <script defer src="calculator.js?v=22"></script>
+  <link rel="stylesheet" href="style.css?v=23">
+  <script defer src="main.js?v=23"></script>
+  <script defer src="calculator.js?v=23"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -36,7 +36,7 @@
     </button>
     <nav id="nav" aria-label="Основное меню">
       <a href="#works">Наши работы</a>
-      <button data-view="types">Виды освещения</button>
+      <a href="#types">Виды потолков</a>
       <a href="#master">О мастере</a>
       <a href="#process">Как работаем</a>
       <a href="#calculator" hidden>Калькулятор</a>
@@ -156,6 +156,22 @@
         <button class="primary" data-view="measure">Заказать бесплатный замер</button>
       </div>
     </section>
+    <section id="types" aria-labelledby="types-title">
+      <h2 id="types-title">Виды потолков</h2>
+      <div class="choices" role="group" aria-label="Выберите вариант потолка">
+          <button data-photo="images/kitchen.webp" aria-pressed="true" data-copy="Встроенные полосы света повторяют контур кухни. Можно выделить рабочую зону или обеденный стол.">Световые линии</button>
+          <button data-photo="images/spot.webp" aria-pressed="false" data-copy="Ровная поверхность без ярких бликов. Здесь светильники встроены в полотно.">Белый матовый</button>
+          <button data-photo="images/shadow.svg" aria-pressed="false" data-copy="Схема примыкания. Между потолком и стеной остаётся тонкий тёмный зазор без плинтуса.">Теневой</button>
+          <button data-photo="images/wall.webp" aria-pressed="false" data-copy="Скрытая лента подсвечивает стену. Кажется, что край потолка парит над ней.">Парящий</button>
+          <button data-photo="images/lines.webp" aria-pressed="false" data-copy="Карниз спрятан в нише. Шторы спускаются прямо от потолка.">Скрытый карниз</button>
+          <button data-photo="images/track-wide.webp" aria-pressed="false" data-copy="Две встроенные шины у окна. Направление света можно менять под расстановку мебели.">Трековый свет</button>
+          <button data-photo="images/circle-wide.webp" aria-pressed="false" data-copy="Тёплая подсветка по контуру круга выделяет центр комнаты.">Круговая подсветка</button>
+      </div>
+      <figure class="sample">
+        <button aria-haspopup="dialog" aria-label="Увеличить фото"><img loading="lazy" src="images/kitchen.webp" alt="Световые линии"></button>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+    </section>
     <section id="calculator" aria-labelledby="calc-heading" hidden>
       <div class="calc-inner">
         <h2 id="calc-heading">Калькулятор потолка</h2>
@@ -202,6 +218,10 @@
             <button id="remove-room" hidden>Удалить комнату</button>
           </div>
         </div>
+        <figure class="plan">
+          <canvas width="900" height="412" role="img"></canvas>
+          <figcaption></figcaption>
+        </figure>
         <div class="estimate">
           <p id="calc-label">Примерная стоимость</p>
           <output id="amount" for="area length width spots pendants strips" aria-labelledby="calc-label"></output>
@@ -274,13 +294,6 @@
           <button data-step="1" aria-label="Дальше, следующее фото">Дальше</button>
         </div>
       </div>
-    </section>
-    <section data-pane="types" hidden>
-      <button data-photo="images/lines.webp">Световые линии</button>
-      <button data-photo="images/circle-wide.webp">Круговая подсветка</button>
-      <button data-photo="images/track-wide.webp">Трековый свет</button>
-      <button data-photo="images/wall.webp">Подсветка стены</button>
-      <button data-photo="images/spot.webp">Точечный свет</button>
     </section>
     <section data-pane="measure" hidden>
       <p>Позвоните, чтобы выбрать время замера в Казани.</p>

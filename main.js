@@ -13,7 +13,7 @@ let viewerItems = null;
 let viewerIndex = 0;
 const labels = {
   photos: 'Наши работы',
-  types: 'Виды освещения',
+  types: 'Виды потолков',
   measure: 'Бесплатный замер',
   price: 'Обсудить цену'
 };
@@ -214,9 +214,21 @@ document.querySelectorAll('[data-view]').forEach(button => {
 const lightingPhotos = lighting.map(button => ({
   src: button.dataset.photo, title: button.textContent, alt: button.textContent
 }));
-lighting.forEach((button, index) => {
-  button.addEventListener('click', () => openPanel('photos', lightingPhotos, index));
-});
+const sample = document.querySelector('.sample');
+let chosen = 0;
+function chooseType(index) {
+  chosen = index;
+  const item = lightingPhotos[index];
+  lighting.forEach((b,i) => b.setAttribute('aria-pressed', String(i === index)));
+  const img = sample.querySelector('img');
+  img.src = item.src;
+  img.alt = item.alt;
+  sample.querySelector('button').setAttribute('aria-label', 'Увеличить — ' + item.title);
+  sample.querySelector('figcaption').textContent = lighting[index].dataset.copy;
+}
+lighting.forEach((button, index) => button.addEventListener('click', () => chooseType(index)));
+sample.querySelector('button').addEventListener('click', () => openPanel('photos', lightingPhotos, chosen));
+chooseType(0);
 
 const mobile = window.matchMedia('(max-width: 760px)');
 const moreWorks = document.querySelector('#more-works');
