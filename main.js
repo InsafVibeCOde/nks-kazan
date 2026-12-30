@@ -157,13 +157,78 @@ function showImage(index, automatic = false, offset = 0) {
   stage.setAttribute('aria-label', title + '. Открыть фото целиком');
   statusText.textContent = title;
   document.querySelector('#position').textContent = ', ' + (current + 1) + ' из ' + images.length;
-  if (panel.dataset.active === 'photos') updateViewer();
+  if (panel.open && panel.dataset.active === 'photos') updateViewer();
   startInterval();
 }
 
+const easeOut = getComputedStyle(document.documentElement).getPropertyValue('--ease-out').trim();
+function reveal(element) {
+  if (motion.matches) return;
+  element.animate({opacity:[0,1],transform:['translateY(5px)','none']},
+    {duration:220,easing:easeOut});
+}
+
+// Keep the last decoded image visible while the next file loads.
+function switchPhoto(img, src, animate = true) {
+  const parent = img.parentElement;
+  const layer = parent.querySelector('.outgoing');
+  if (img.src === new URL(src,document.baseURI).href) return;
+  if (!animate || motion.matches) {
+    layer?.remove();
+  } else if (img.complete && img.naturalWidth) {
+    layer?.remove();
+    const previous = img.cloneNode();
+    previous.removeAttribute('id');
+    previous.className = 'outgoing';
+    previous.alt = '';
+    previous.loading = 'eager';
+    parent.append(previous);
+  }
+  img.src = src;
+  const previous = parent.querySelector('.outgoing');
+  if (!previous) return;
+  const requested = img.src;
+  img.decode().then(() => {
+    if (!previous.isConnected || img.src !== requested) return;
+    const fade = previous.animate({opacity:[1,0]}, {duration:280,easing:'ease-out',fill:'forwards'});
+    fade.onfinish = () => previous.remove();
+  }).catch(() => {
+    if (img.src === requested && img.complete) previous.remove();
+  });
+}
+
+// The native summary still handles keyboard activation. Measure the actual
+// height on each click, including when reversing an unfinished transition.
+document.querySelectorAll('#faq details').forEach(details => {
+  const summary = details.querySelector('summary');
+  const answer = details.querySelector('p');
+  let animation;
+  let opening;
+  summary.addEventListener('click', event => {
+    if (motion.matches) return;
+    event.preventDefault();
+    opening = !(animation ? opening : details.open);
+    const from = details.getBoundingClientRect().height;
+    const opacity = details.open ? getComputedStyle(answer).opacity : 0;
+    animation?.cancel();
+    answer.getAnimations().forEach(a => a.cancel());
+    details.open = opening;
+    const to = details.getBoundingClientRect().height;
+    details.open = true;
+    const timing = {duration:opening ? 260 : 200,easing:easeOut};
+    animation = details.animate({height:[from+'px',to+'px']},timing);
+    answer.animate({opacity:[opacity,opening ? 1 : 0]},timing);
+    animation.onfinish = () => {
+      details.open = opening;
+      animation = null;
+    };
+  });
+});
+
 function updateViewer() {
   const item = viewerItems ? viewerItems[viewerIndex] : images[current];
-  full.src = item.src;
+  switchPhoto(full, item.src, panel.open);
+  if (panel.open) reveal(caption);
   full.alt = item.alt;
   caption.textContent = viewerItems ? item.title : item.dataset.title;
 }
@@ -191,6 +256,7 @@ function openPanel(key, collection = null, index = 0) {
   });
   if (key === 'photos') updateViewer();
   if (!panel.open) panel.showModal();
+  else reveal(panel.querySelector('[data-pane]:not([hidden])'));
   schedule();
   panel.scrollTop = 0;
   panel.querySelector('.close').focus({preventScroll:true});
@@ -204,7 +270,7 @@ panel.addEventListener('click', event => {
       event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
 });
 panel.addEventListener('close', () => {
-  if (!panel.open) delete panel.dataset.active;
+  if (!panel.open) panel.querySelector('.outgoing')?.remove();
   schedule();
 });
 document.querySelectorAll('[data-view]').forEach(button => {
@@ -221,7 +287,8 @@ function chooseType(index) {
   const item = lightingPhotos[index];
   lighting.forEach((b,i) => b.setAttribute('aria-pressed', String(i === index)));
   const img = sample.querySelector('img');
-  img.src = item.src;
+  switchPhoto(img, item.src);
+  reveal(sample.querySelector('figcaption'));
   img.alt = item.alt;
   sample.querySelector('button').setAttribute('aria-label', 'Увеличить — ' + item.title);
   sample.querySelector('figcaption').textContent = lighting[index].dataset.copy;
@@ -241,7 +308,9 @@ function renderProjects() {
   const compact = selection === projects && selection.length > limit;
   const shown = compact && !expanded ? selection.slice(0, limit) : selection;
   projects.forEach(button => {
+    const hidden = button.hidden;
     button.hidden = !shown.includes(button);
+    if (hidden && !button.hidden) reveal(button);
   });
   moreWorks.hidden = !compact;
   moreWorks.setAttribute('aria-expanded', expanded);
@@ -272,6 +341,7 @@ filters.forEach(filter => {
     selection = kind === 'all' ? projects : projects.filter(item => item.dataset.kind.split(' ').includes(kind));
     expanded = false;
     renderProjects();
+    reveal(document.querySelector('#projects'));
   });
 });
 
