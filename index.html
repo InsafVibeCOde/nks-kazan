@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex,nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f6f3">
+  <meta name="theme-color" content="#f6f2ea">
   <title>Натяжные потолки в Казани — Натянем как своим</title>
   <meta name="description" content="Натяжные потолки в Казани. Посмотрите наши работы в гостиных, кухнях и коридорах. Бесплатный замер. Цену фиксируем в договоре.">
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=27">
-  <script defer src="main.js?v=26"></script>
-  <script defer src="calculator.js?v=26"></script>
+  <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=29">
+  <script defer src="main.js?v=29"></script>
+  <script defer src="calculator.js?v=29"></script>
 </head>
-<body class="opening">
+<body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="call" viewBox="0 0 24 24"><path d="m21.3 16.1-4.3-1.8c-2-.7-2 1.7-3.9 1.5-2.3-1-4.6-3.5-5.5-5.5C7.5 8.8 10 8 9.1 6.4L7.3 2.8C6 1 1.7 2.4 2 5.5c.9 8.4 8.9 16.1 16.6 16.2 3.1.1 4.4-4.6 2.7-5.6Z"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
@@ -35,47 +36,42 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26m-26 8h26"/><use href="#x"/></svg>
     </button>
     <nav id="nav" aria-label="Основное меню">
-      <a href="#works">Наши работы</a>
-      <a href="#types">Виды потолков</a>
+      <a href="#works">Работы</a>
+      <a href="#types">Решения</a>
       <a href="#master">О мастере</a>
-      <a href="#process">Как работаем</a>
-      <a href="#calculator" hidden>Калькулятор</a>
+      <a href="#process">Этапы</a>
+      <a href="#calculator" hidden>Расчёт</a>
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <button class="primary book" data-view="measure">Вызвать замерщика</button>
   </header>
   <main>
     <div class="hero">
-      <h1><span>Натяжные</span> потолки <span>в&nbsp;Казани</span></h1>
-      <div class="offer">
-        <p>Цену фиксируем в договоре</p>
-        <button class="primary" data-view="measure">Заказать бесплатный замер</button>
+      <div class="pitch">
+        <h1><small>Натяжные потолки · Казань</small> Потолок, который меняет <em>весь</em> интерьер</h1>
       </div>
-      <section class="gallery" aria-label="Готовые интерьеры" aria-roledescription="Галерея">
-        <button class="stage" data-view="photos" aria-label="Открыть фото целиком">
-          <img data-title="Кухня-столовая" src="images/dining.webp" alt="Натяжной потолок с точечными светильниками и люстрой над обеденным столом" width="1280" height="960" fetchpriority="high" class="visible">
-          <img data-title="Гостиная" src="images/lines.webp" alt="Белый потолок со световыми линиями в гостиной с бежевыми шторами" width="1280" height="720" fetchpriority="low">
-          <img data-title="Коридор" src="images/hall.webp" alt="Натяжной потолок со встроенными линиями света в коридоре" width="1280" height="720" fetchpriority="low">
-          <img data-title="Светлая кухня" src="images/kitchen.webp" alt="Светлые фасады кухни и натяжной потолок с подсветкой над рабочей зоной" width="1280" height="720" fetchpriority="low">
-        </button>
-        <div class="controls">
-          <div id="description" aria-live="off" aria-atomic="true">
-            <span id="status">Кухня-столовая</span>
-            <span class="sr" id="position"></span>
-          </div>
-          <button id="playback" aria-label="Остановить автопоказ">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 5l11 7-11 7z"/></svg>
-          </button>
-          <div class="progress" aria-hidden="true"></div>
+      <div class="offer">
+        <p>Установим натяжной потолок, встроим карнизы и&nbsp;подберём свет под вашу планировку.</p>
+        <ul class="promises">
+          <li>Бесплатный замер<span>Выезд по Казани</span></li>
+          <li>Цена в договоре<span>До начала работ</span></li>
+          <li>Чистый монтаж<span>Уберём за собой</span></li>
+        </ul>
+        <div class="actions">
+          <button class="primary" data-view="measure">Вызвать замерщика</button>
+          <a class="secondary" href="https://max.ru/u/f9LHodD0cOJb4Q8lzhCL10QOFyxSSEVNEKs0bA8lJJKU5DxKxEunkUL1U38" rel="noopener noreferrer" target="_blank">Написать в MAX</a>
         </div>
-      </section>
+      </div>
     </div>
 
     <section id="works" class="portfolio" aria-labelledby="works-title">
       <div class="works-intro">
-        <h2 id="works-title">Наши работы</h2>
-        <div class="filters" role="group" aria-label="Показать работы по типу освещения">
+        <h2 id="works-title">Наши <em>работы</em></h2>
+        <div class="filters" role="group" aria-label="Выбрать работы">
           <button data-filter="all" aria-pressed="true">Все</button>
+          <button data-filter="cornice" aria-pressed="false">Карнизы</button>
+          <button data-filter="shadow" aria-pressed="false">Теневой профиль</button>
           <button data-filter="lines" aria-pressed="false">Световые линии</button>
           <button data-filter="pendant" aria-pressed="false">Люстры</button>
           <button data-filter="track" aria-pressed="false">Треки</button>
@@ -83,13 +79,37 @@
       </div>
       <span class="sr" id="filter-status" aria-live="polite"></span>
       <div class="projects" id="projects">
+        <button class="project" data-kind="lines cornice" aria-haspopup="dialog">
+          <span class="frame"><img fetchpriority="high" decoding="async" src="images/lines.webp" width="1280" height="720" alt="Белый потолок со световыми линиями в гостиной с бежевыми шторами"></span>
+          <span class="project-title">Скрытый карниз в гостиной</span>
+        </button>
+        <button class="project" data-kind="cornice lines shadow" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/outline.jpg" alt="Чёрный карниз для шторы в ванной со световыми линиями"></span>
+          <span class="project-title">Карниз АМ-1 в ванной</span>
+        </button>
+        <button class="project" data-kind="cornice shadow" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/recess.jpg" alt="Чёрный карниз рядом с тонким зазором между стеной и полотном"></span>
+          <span class="project-title">Встроенный карниз и теневой профиль</span>
+        </button>
+        <button class="project" data-kind="shadow" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/shadow-profile.jpg" alt="Тёмная линия примыкания огибает выступ стены"></span>
+          <span class="project-title">Теневой профиль на внешнем углу</span>
+        </button>
+        <button class="project" data-kind="pendant" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/dining.webp" width="1280" height="960" alt="Натяжной потолок с точечными светильниками и люстрой над обеденным столом"></span>
+          <span class="project-title">Кухня с подвесной люстрой</span>
+        </button>
         <button class="project landscape" data-kind="pendant" aria-haspopup="dialog">
           <span class="frame"><img loading="lazy" decoding="async" src="images/pendant.webp" width="2050" height="1537" alt="Светлая поверхность над люстрой с шарообразными плафонами и рельефной стеной"></span>
           <span class="project-title">Потолок с подвесной люстрой</span>
         </button>
-        <button class="project portrait" data-kind="lines" aria-haspopup="dialog">
-          <span class="frame"><img loading="lazy" decoding="async" src="images/corridor.webp" width="963" height="1280" alt="Две параллельные линии и встроенные светильники в узком коридоре"></span>
-          <span class="project-title">Световые линии в коридоре</span>
+        <button class="project" data-kind="lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/frame-on.jpg" alt="Включённый прямоугольный световой контур"></span>
+          <span class="project-title">Световые линии Borzz 30 Line</span>
+        </button>
+        <button class="project" data-kind="cornice" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/twin.jpg" alt="Два чёрных ряда встроенного карниза у окна"></span>
+          <span class="project-title">Два ряда для штор</span>
         </button>
         <button class="project portrait" data-kind="track" aria-haspopup="dialog">
           <span class="frame"><img loading="lazy" decoding="async" src="images/window.webp" width="960" height="1280" alt="Два ряда светильников в потолке рядом с панорамным окном"></span>
@@ -99,13 +119,37 @@
           <span class="frame"><img loading="lazy" decoding="async" src="images/angle.jpg" width="1280" height="961" alt="Угловая линия света над шкафами и подвесная люстра из трёх колец"></span>
           <span class="project-title">Световая линия и люстра из колец</span>
         </button>
-        <button class="project landscape" data-kind="track" aria-haspopup="dialog">
-          <span class="frame"><img loading="lazy" decoding="async" src="images/mirror.webp" width="1280" height="720" alt="Угловой чёрный трек со светильниками над круглым зеркалом"></span>
-          <span class="project-title">Трековый свет у зеркала</span>
+        <button class="project" data-kind="cornice lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/niche.jpg" alt="Тёплая подсветка в нише и белая световая линия"></span>
+          <span class="project-title">Подсветка ниши для штор</span>
         </button>
         <button class="project portrait" data-kind="pendant" aria-haspopup="dialog">
           <span class="frame"><img loading="lazy" decoding="async" src="images/table.webp" width="960" height="1280" alt="Чёрная люстра в центре кухни и точечные светильники над шкафами"></span>
           <span class="project-title">Люстра над обеденным столом</span>
+        </button>
+        <button class="project" data-kind="lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/hall.webp" width="1280" height="720" alt="Натяжной потолок со встроенными линиями света в коридоре"></span>
+          <span class="project-title">Линия света в коридоре</span>
+        </button>
+        <button class="project" data-kind="lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/kitchen.webp" width="1280" height="720" alt="Светлые фасады кухни и натяжной потолок с подсветкой над рабочей зоной"></span>
+          <span class="project-title">Свет над рабочей зоной</span>
+        </button>
+        <button class="project portrait" data-kind="lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/corridor.webp" width="963" height="1280" alt="Две параллельные линии и встроенные светильники в узком коридоре"></span>
+          <span class="project-title">Световые линии в коридоре</span>
+        </button>
+        <button class="project landscape" data-kind="track" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/mirror.webp" width="1280" height="720" alt="Угловой чёрный трек со светильниками над круглым зеркалом"></span>
+          <span class="project-title">Трековый свет у зеркала</span>
+        </button>
+        <button class="project" data-kind="track" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/rail.jpg" alt="Светильники на чёрной шине и скрытый свет вдоль стены"></span>
+          <span class="project-title">Трек с подсветкой стены</span>
+        </button>
+        <button class="project" data-kind="pendant" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/ring.jpg" alt="Подвесные кольца у окна и точечный свет над проходом"></span>
+          <span class="project-title">Кольца у окна</span>
         </button>
         <button class="project portrait vertical" data-kind="lines" aria-haspopup="dialog">
           <span class="frame"><img loading="lazy" decoding="async" src="images/diagonals.jpg" width="960" height="1280" alt="Две световые линии пересекаются над проходом"></span>
@@ -131,74 +175,115 @@
           <span class="frame"><img loading="lazy" decoding="async" src="images/blue.jpg" width="1156" height="868" alt="Белая световая линия повторяет угол потолка над синей подсветкой"></span>
           <span class="project-title">Угловая линия и синяя подсветка</span>
         </button>
+        <button class="project" data-kind="lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/parallel.jpg" alt="Две полосы света в белом матовом потолке"></span>
+          <span class="project-title">Параллельные линии</span>
+        </button>
+        <button class="project" data-kind="shadow lines" aria-haspopup="dialog">
+          <span class="frame"><img loading="lazy" decoding="async" src="images/corner.jpg" alt="Тонкий профиль по периметру и выключенная линия Borzz"></span>
+          <span class="project-title">Теневой зазор вдоль стены</span>
+        </button>
       </div>
       <button id="more-works" aria-expanded="false" aria-controls="projects" hidden>Показать все работы</button>
     </section>
 
+    <section class="feature" id="borzz" aria-labelledby="feature-title">
+      <div class="feature-copy">
+        <h2 id="feature-title">Световая линия<br><em>Borzz 30 Line</em></h2>
+        <p>Сравните, как выглядит один и тот же потолок с включённой и выключенной линией.</p>
+        <div class="lighting-toggle" role="group" aria-label="Световой контур Borzz 30 Line">
+          <button data-light="on" aria-pressed="true">Со светом</button>
+          <button data-light="off" aria-pressed="false">Без света</button>
+        </div>
+      </div>
+      <figure class="comparison">
+        <button class="light-example" aria-haspopup="dialog" aria-label="Рассмотреть световую линию крупнее"><img loading="lazy" src="images/frame-on.jpg" alt="Световой контур включён"></button>
+        <div class="variants" role="group" aria-label="Другие ракурсы Borzz 30 Line">
+          <button aria-pressed="true"><img loading="lazy" src="images/frame-on.jpg" alt="Световой контур включён"></button>
+          <button aria-pressed="false"><img loading="lazy" src="images/frame-off.jpg" alt="Контур выключен, горит подсветка у стен"></button>
+          <button aria-pressed="false"><img loading="lazy" src="images/frame-detail.jpg" alt="Угол линии крупным планом"></button>
+          <button aria-pressed="false"><img loading="lazy" src="images/corner.jpg" alt="Поворот световой линии у стены"></button>
+          <button aria-pressed="false"><img loading="lazy" src="images/blue-line.jpg" alt="Голубая линия над тёмным профилем"></button>
+          <button aria-pressed="false"><img loading="lazy" src="images/line-side.jpg" alt="Вид на потолок со стороны окна"></button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="types" aria-labelledby="types-title">
+      <h2 id="types-title">Что можно сделать <em>с потолком</em></h2>
+      <div class="choices">
+        <button data-photo="images/twin.jpg" aria-haspopup="dialog">
+          <img src="images/twin.jpg" alt="" loading="lazy">
+          <span class="solution-title">Скрытые карнизы</span>
+          <span class="solution-copy" hidden>Встраиваем карниз в потолок. Для тюля и плотных штор можно сделать два ряда.</span>
+        </button>
+        <button data-photo="images/shadow-profile.jpg" aria-haspopup="dialog">
+          <img src="images/shadow-profile.jpg" alt="" loading="lazy">
+          <span class="solution-title">Теневой профиль</span>
+          <span class="solution-copy" hidden>Между стеной и потолком остаётся узкая тень. Стык выглядит аккуратно без плинтуса.</span>
+        </button>
+        <button data-photo="images/wall.webp" aria-haspopup="dialog">
+          <img src="images/wall.webp" alt="" loading="lazy">
+          <span class="solution-title">Парящий потолок</span>
+          <span class="solution-copy" hidden>Прячем ленту по периметру. Свет ложится на стену, и край потолка кажется невесомым.</span>
+        </button>
+        <button data-photo="images/kitchen.webp" aria-haspopup="dialog">
+          <img src="images/kitchen.webp" alt="" loading="lazy">
+          <span class="solution-title">Световые линии</span>
+          <span class="solution-copy" hidden>Проводим полосы света над столом или вдоль рабочей зоны кухни.</span>
+        </button>
+        <button data-photo="images/track-wide.webp" aria-haspopup="dialog">
+          <img src="images/track-wide.webp" alt="" loading="lazy">
+          <span class="solution-title">Трековый свет</span>
+          <span class="solution-copy" hidden>Светильники на шине можно направить на шкаф, стол или картину.</span>
+        </button>
+        <button data-photo="images/circle-wide.webp" aria-haspopup="dialog">
+          <img src="images/circle-wide.webp" alt="" loading="lazy">
+          <span class="solution-title">Круговая подсветка</span>
+          <span class="solution-copy" hidden>Тёплый свет по контуру круга выделяет центр комнаты.</span>
+        </button>
+        <button data-photo="images/spot.webp" aria-haspopup="dialog">
+          <img src="images/spot.webp" alt="" loading="lazy">
+          <span class="solution-title">Матовый потолок</span>
+          <span class="solution-copy" hidden>Ровное белое полотно без ярких бликов. Здесь в него встроены точечные светильники.</span>
+        </button>
+        <button data-photo="images/hatches.jpg" aria-haspopup="dialog">
+          <img src="images/hatches.jpg" alt="" loading="lazy">
+          <span class="solution-title">Скрытые люки</span>
+          <span class="solution-copy" hidden>Оставляем доступ на чердак или к коммуникациям за потолком. Видна только рамка люка.</span>
+        </button>
+        <button data-photo="images/grilles.jpg" aria-haspopup="dialog">
+          <img src="images/grilles.jpg" alt="" loading="lazy">
+          <span class="solution-title">Магнитные решётки</span>
+          <span class="solution-copy" hidden>Подходят для вентиляции и доступа к блокам питания и контроллерам. Решётка снимается с магнитов.</span>
+        </button>
+      </div>
+    </section>
+
     <section id="master" aria-labelledby="master-title">
-      <div class="master-layout">
-        <div class="master-heading">
-          <h2 id="master-title">Меня зовут <span>Фанис</span></h2>
-          <a class="master-call" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
-            <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
-          </a>
-        </div>
-        <div class="introduction">
-          <p>Я много лет устанавливаю потолки в&nbsp;Казани. Берусь и&nbsp;за&nbsp;простой белый потолок под люстру, и&nbsp;за&nbsp;премиальные проекты с&nbsp;треками и&nbsp;световыми линиями.</p>
-          <p>На замере вместе решим, где поставить светильники. Подскажу, на&nbsp;чём можно сэкономить и&nbsp;за&nbsp;что стоит доплатить.</p>
-          <p>За свою работу отвечаю лично.</p>
-        </div>
+      <img class="master-photo" src="images/lines.webp" loading="lazy" alt="Световые линии и шторы из потолочной ниши в гостиной">
+      <div class="introduction">
+        <h2 id="master-title">Меня зовут <em>Фанис</em></h2>
+        <p>Много лет устанавливаю потолки в Казани. От белого полотна под люстру до проектов со встроенным светом и скрытыми карнизами.</p>
+        <p>На замере покажу образцы, помогу расставить свет и подскажу, на чём можно сэкономить.</p>
+        <p>За монтаж отвечаю лично. На работу даю гарантию.</p>
+        <a class="master-call" href="tel:+79869314220">+7 986 931-42-20</a>
       </div>
     </section>
 
     <section id="process" aria-labelledby="process-title">
-      <h2 id="process-title">Как мы работаем</h2>
-      <dl class="conditions">
-        <div>
-          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M6 3h13l6 6v18H6z M19 3v7h6 M10 13h6 M10 17h10 M10 21h5"/></svg>Цена по договору</dt>
-          <dd>Показываем, за&nbsp;что вы платите. Цену фиксируем в&nbsp;договоре, а&nbsp;дополнительные работы согласуем заранее.</dd>
-        </div>
-        <div>
-          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M2 10 15 3 28 10 15 17z M2 15l13 7 13-7 M2 20l13 7 13-7"/></svg>Качественные материалы</dt>
-          <dd>Подбираем полотно и&nbsp;комплектующие под вашу комнату, освещение и&nbsp;бюджет.</dd>
-        </div>
-        <div>
-          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M4 6h22v21H4z M10 3v6 M20 3v6 M4 12h22 M10 19l3 3 7-6"/></svg>Монтаж в срок</dt>
-          <dd>Согласуем с&nbsp;вами дату монтажа и&nbsp;заканчиваем работу в&nbsp;оговорённый срок.</dd>
-        </div>
-        <div>
-          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M12 4Q13 15 23 16Q13 17 12 28Q11 17 1 16Q11 15 12 4Z M24 2v8 M20 6h8 M24 21v6 M21 24h6"/></svg>Без пыли и грязи</dt>
-          <dd>Мебель укрываем плёнкой, сверлим перфоратором с&nbsp;пылесосом. После монтажа убираем за&nbsp;собой.</dd>
-        </div>
-        <div>
-          <dt><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M15 2 4 6v8q0 8 11 14 11-6 11-14V6Z M10 15l4 4 7-8"/></svg>Гарантия на работы</dt>
-          <dd>Даём гарантию на монтаж. По&nbsp;любым вопросам после установки звоните <a href="tel:+79869314220">Фанису</a>.</dd>
-        </div>
-      </dl>
-      <div class="booking">
-        <p>В Казани выезд на замер бесплатный.</p>
-        <button class="primary" data-view="measure">Заказать бесплатный замер</button>
-      </div>
+      <h2 id="process-title">Как мы <em>работаем</em></h2>
+      <ol class="steps">
+        <li><h3>Звонок</h3>Обсудим вашу комнату и договоримся, когда удобно приехать.</li>
+        <li><h3>Бесплатный замер</h3>Измерим помещение, подберём материалы и наметим места для светильников.</li>
+        <li><h3>Смета и договор</h3>Зафиксируем цену и сроки в договоре. Дополнительные работы согласуем отдельно.</li>
+        <li><h3>Монтаж</h3>Укроем мебель плёнкой. Сверлим с пылесосом, после установки уберём за собой.</li>
+      </ol>
     </section>
-    <section id="types" aria-labelledby="types-title">
-      <h2 id="types-title">Виды потолков</h2>
-      <div class="choices" role="group" aria-label="Выберите вариант потолка">
-          <button data-photo="images/kitchen.webp" aria-pressed="true" data-copy="Встроенные полосы света повторяют контур кухни. Можно выделить рабочую зону или обеденный стол.">Световые линии</button>
-          <button data-photo="images/spot.webp" aria-pressed="false" data-copy="Ровная поверхность без ярких бликов. Здесь светильники встроены в полотно.">Белый матовый</button>
-          <button data-photo="images/shadow.svg" aria-pressed="false" data-copy="Схема примыкания. Между потолком и стеной остаётся тонкий тёмный зазор без плинтуса.">Теневой</button>
-          <button data-photo="images/wall.webp" aria-pressed="false" data-copy="Скрытая лента подсвечивает стену. Кажется, что край потолка парит над ней.">Парящий</button>
-          <button data-photo="images/lines.webp" aria-pressed="false" data-copy="Карниз спрятан в нише. Шторы спускаются прямо от потолка.">Скрытый карниз</button>
-          <button data-photo="images/track-wide.webp" aria-pressed="false" data-copy="Две встроенные шины у окна. Направление света можно менять под расстановку мебели.">Трековый свет</button>
-          <button data-photo="images/circle-wide.webp" aria-pressed="false" data-copy="Тёплая подсветка по контуру круга выделяет центр комнаты.">Круговая подсветка</button>
-      </div>
-      <figure class="sample">
-        <button aria-haspopup="dialog" aria-label="Увеличить фото"><img loading="lazy" src="images/kitchen.webp" alt="Световые линии"></button>
-        <figcaption aria-live="polite"></figcaption>
-      </figure>
-    </section>
+
     <section id="calculator" aria-labelledby="calc-heading" hidden>
       <div class="calc-inner">
-        <h2 id="calc-heading">Калькулятор потолка</h2>
+        <h2 id="calc-heading">Калькулятор <em>потолка</em></h2>
         <div class="inputs">
           <div id="rooms" role="group" aria-label="Выберите комнату" hidden></div>
           <div class="measure-mode">
@@ -264,7 +349,7 @@
 
     <section id="faq" aria-labelledby="faq-title">
       <div class="faq-inner">
-        <h2 id="faq-title">Частые вопросы</h2>
+        <h2 id="faq-title">Частые <em>вопросы</em></h2>
         <details>
           <summary>Как узнать стоимость до замера?</summary>
           <p>Назовите Фанису длину и ширину комнаты, расскажите, сколько планируете светильников. По телефону он назовёт примерную цену. Точную сумму после бесплатного замера зафиксируем в&nbsp;договоре.</p>
@@ -295,15 +380,13 @@
   <footer id="contacts" aria-labelledby="contact-title">
     <img class="contact-photo" src="images/angle.jpg" width="1280" height="961" loading="lazy" decoding="async" alt="">
     <div class="contact-inner">
-      <h2 id="contact-title">Связаться с Фанисом</h2>
+      <h2 id="contact-title">Договоримся<br>о <em>замере?</em></h2>
+      <p>Позвоните или напишите Фанису. Замер по Казани бесплатный.</p>
       <a class="contact-phone" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
         <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
       </a>
-      <div class="chats" role="group" aria-label="Мессенджеры">
-        <span>WhatsApp</span>
-        <span>MAX</span>
-        <span>Telegram</span>
-      </div>
+      <a class="chat-link" href="https://max.ru/u/f9LHodD0cOJb4Q8lzhCL10QOFyxSSEVNEKs0bA8lJJKU5DxKxEunkUL1U38" rel="noopener noreferrer" target="_blank">Написать в MAX</a>
+      <div class="chats" aria-label="Другие мессенджеры" role="group"><span>WhatsApp</span><span>Telegram</span></div>
       <div class="contact-base">
         <span>Натянем как своим · Казань</span>
         <a href="#top">Наверх</a>
@@ -315,6 +398,7 @@
     <h2 id="panel-title"></h2>
     <section data-pane="photos" hidden>
       <div class="viewer-image"><img id="full" draggable="false" src="images/dining.webp" alt=""></div>
+      <p id="solution-note" hidden></p>
       <div class="viewer-bar">
         <div class="viewer-info">
           <span id="caption" aria-live="polite"></span>
@@ -327,16 +411,17 @@
       </div>
     </section>
     <section data-pane="measure" hidden>
-      <p>Позвоните, чтобы выбрать время замера в Казани.</p>
+      <p>Позвоните или напишите Фанису, чтобы договориться о времени замера.</p>
     </section>
     <section data-pane="price" hidden>
       <div id="selected-work">
         <img id="example" alt="" src="images/lines.webp">
         <span id="example-title"></span>
       </div>
-      <p>Назовите Фанису примерную площадь комнаты и расскажите, какое освещение хотите.</p>
+      <p>Расскажите Фанису о комнате и освещении. В MAX можно приложить скриншот примера.</p>
     </section>
     <a class="primary call" href="tel:+79869314220"><svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20</a>
+    <a class="secondary chat-link" href="https://max.ru/u/f9LHodD0cOJb4Q8lzhCL10QOFyxSSEVNEKs0bA8lJJKU5DxKxEunkUL1U38" rel="noopener noreferrer" target="_blank">Написать в MAX</a>
   </dialog>
 </body>
 </html>
