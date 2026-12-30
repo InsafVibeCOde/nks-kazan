@@ -593,9 +593,8 @@ dialog[data-active=photos] h2 {font-size:26px}
 .contact-inner {grid-area:1/1;padding:0;margin:0}
 .contact-photo {grid-area:1/2;height:auto;aspect-ratio:1.28}
 .contact-inner p {color:#d2cec4}
-.contact-phone,.chats,.contact-base {display:flex;align-items:center;gap:18px}
+.contact-phone,.contact-base {display:flex;align-items:center;gap:18px}
 .contact-phone {margin-top:28px;font-size:clamp(34px,3.2vw,54px);gap:10px}
-.chats {margin-top:22px;color:#cecfc4}
 .contact-base {border-top:1px solid #66685d;margin-top:46px;padding-top:16px;justify-content:space-between;font-size:14px}
 .contact-base a {padding-block:12px}
 @media(max-width:1150px){
@@ -664,7 +663,6 @@ dialog:has(#solution-note:not([hidden])) #full {height:min(60svh,calc(94svh - 26
   font-size:16px;font-weight:650;border-radius:2px
 }
 #contacts .chat-link:hover {background:var(--stone)}
-.chats {font-size:14px;margin-top:16px}
 dialog .chat-link {display:flex;margin-top:10px}
 dialog[data-active=photos] .chat-link {display:none}
 @media(min-width:761px) and (max-width:870px) {
