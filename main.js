@@ -13,6 +13,7 @@ const labels = {
   photos: 'Наши работы',
   types: 'Виды потолков',
   measure: 'Бесплатный замер',
+  estimate: 'Обсудить расчёт',
   price: 'Обсудить цену'
 };
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -187,7 +188,7 @@ example.addEventListener('click', () => openPanel('photos', views, chosen));
 
 const mobile = window.matchMedia('(max-width: 760px)');
 const moreWorks = document.querySelector('#more-works');
-const previewCount = () => mobile.matches ? 2 : 4;
+const previewCount = () => mobile.matches ? 2 : 3;
 let selection = projects;
 let expanded = false;
 
@@ -214,7 +215,7 @@ moreWorks.addEventListener('click', () => {
   if (expanded) {
     const firstNew = selection[previewCount()];
     firstNew.focus({preventScroll:true});
-    firstNew.scrollIntoView({block:'nearest'});
+    firstNew.scrollIntoView({block:'center'});
   } else {
     moreWorks.scrollIntoView({block:'end'});
   }
@@ -245,7 +246,25 @@ projects.forEach(button => {
   });
 });
 
+const linkField = document.querySelector('#photo-link');
+const linkStatus = document.querySelector('#photo-status');
+document.querySelector('#copy-photo').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(linkField.value);
+    linkStatus.textContent = 'Ссылка скопирована';
+  } catch {
+    linkField.hidden = false;
+    linkField.focus();
+    linkField.select();
+    linkField.setSelectionRange(0,linkField.value.length);
+    linkStatus.textContent = 'Скопируйте выделенную ссылку вручную.';
+  }
+});
+
 document.querySelector('#quote').addEventListener('click', () => {
+  linkField.value = full.src;
+  linkField.hidden = true;
+  linkStatus.textContent = '';
   document.querySelector('#example').src = full.src;
   document.querySelector('#example-title').textContent = caption.textContent;
   openPanel('price');

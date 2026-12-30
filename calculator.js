@@ -175,26 +175,74 @@
     const length = current.bySides ? num('length') : Math.sqrt(area * 1.6);
     const width = current.bySides ? num('width') : area / length;
     const dense = spots + pendants > 80 || strips > 16 * Math.max(length,width);
-    const message = !valid ? 'Проверьте параметры комнаты' : dense ? 'Слишком много элементов для схемы' : '';
+    const message = !valid ? 'Схема появится после ввода параметров' : dense ? 'Слишком много элементов для схемы' : '';
     board.hidden = !!message;
-    if (message) find('.plan-tools').hidden = true;
+    if (message) {
+      find('.plan-tools').hidden = true;
+      fixtures.replaceChildren();
+    }
     caption.textContent = message || 'Комната ' + (rooms.indexOf(current)+1) + ' · ' +
       (current.bySides ? edit(length)+' × '+edit(width)+' м' : fmt(area)+' м²') + ' · Условная схема';
     if (message) return;
     canvas.setAttribute('aria-label', caption.textContent + '. Светильники: '+spots+', люстры: '+pendants+', линии: '+edit(strips)+' м');
     ctx.clearRect(0,0,900,600);
     const long = Math.max(length,width), short = Math.min(length,width);
-    const scale = Math.min(835/long,530/short,170);
+    // Reserve a margin for dimension lines without shifting the draggable layer.
+    const scale = Math.min(755/long,455/short,170);
     const w = Math.max(118,long*scale), h = Math.max(78,short*scale);
     ctx.save();
     ctx.translate(450-w/2,300-h/2);
-    ctx.fillStyle='#f9f8f4';
+    ctx.fillStyle='#fffdf79e';
     ctx.fillRect(0,0,w,h);
-    ctx.strokeStyle='#827665';
+    ctx.strokeStyle='#356153';
     ctx.lineWidth=3;
-    ctx.strokeRect(-7,-7,w+14,h+14);
-    ctx.lineWidth=1.6;
+    ctx.strokeRect(-8,-8,w+16,h+16);
+    ctx.lineWidth=1.5;
     ctx.strokeRect(0,0,w,h);
+    function dimension(span, size) {
+      ctx.save();
+      ctx.strokeStyle='#487366';
+      ctx.lineWidth=1.6;
+      ctx.beginPath();
+      ctx.moveTo(-14,-40);
+      ctx.lineTo(span+14,-40);
+      for (const x of [0,span]) {
+        ctx.moveTo(x,-14);
+        ctx.lineTo(x,-58);
+        ctx.moveTo(x-7,-33);
+        ctx.lineTo(x+7,-47);
+      }
+      ctx.stroke();
+      if (current.bySides) {
+        const label = edit(size)+' м';
+        ctx.font='600 29px Manrope, sans-serif';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        const space=Math.min(span-16,ctx.measureText(label).width+23);
+        ctx.fillStyle='#edf1e9';
+        ctx.fillRect((span-space)/2,-62,space,42);
+        ctx.fillStyle='#214c41';
+        ctx.fillText(label,span/2,-39,space-6);
+      }
+      ctx.restore();
+    }
+    dimension(w,long);
+    ctx.save();
+    ctx.translate(0,h);
+    ctx.rotate(-Math.PI/2);
+    dimension(h,short);
+    ctx.restore();
+    // Light construction lines at the centre of each wall.
+    ctx.save();
+    ctx.setLineDash([10,8]);
+    ctx.strokeStyle='#35615365';
+    ctx.beginPath();
+    ctx.moveTo(w/2,-12);
+    ctx.lineTo(w/2,h+22);
+    ctx.moveTo(-14,h/2);
+    ctx.lineTo(w+22,h/2);
+    ctx.stroke();
+    ctx.restore();
     const rows = Math.ceil(strips/(long*.84));
     let remaining = strips;
     for (let i=0;i<rows;i++) {
@@ -208,14 +256,67 @@
     }
     renderFixtures(spots, pendants, strips, w, h);
     if (!spots && !pendants && !strips) {
-      ctx.fillStyle='#6b5e4c';
+      ctx.fillStyle='#fafaf4';
+      const card = Math.min(216,w*.9);
+      ctx.fillRect((w-card)/2,h/2-32,card,64);
+      ctx.fillStyle='#214c41';
       ctx.font='500 40px Manrope, sans-serif';
       ctx.textAlign='center';
       ctx.textBaseline='middle';
-      ctx.fillText(fmt(area)+' м²', w/2,h/2,w*.8);
+      ctx.fillText(fmt(area)+' м²', w/2,h/2,card-6);
     }
     ctx.restore();
   }
+
+  const text = document.querySelector('#estimate-text');
+  const panelCopy = document.querySelector('[data-pane="estimate"] .copy-action');
+  const help = document.querySelector('#copy-help');
+  const status = find('#copy-status');
+  const discuss = find('[data-view="estimate"]');
+  const copy = find('.copy-action');
+  let copiedTimer;
+
+  function clearFeedback() {
+    clearTimeout(copiedTimer);
+    help.textContent = status.textContent = '';
+    copy.textContent = panelCopy.textContent = 'Скопировать расчёт';
+  }
+
+  function formatEstimate(sum) {
+    const lines = rooms.map(({values:v,area,bySides,total},i) => {
+      const size = bySides ? edit(Number(v.length.replace(',', '.'))) + ' × ' +
+        edit(Number(v.width.replace(',', '.'))) + ' м, ' : '';
+      const details = [size + fmt(area) + ' м²'];
+      if (+v.spots) details.push('светильники — '+Number(v.spots)+' шт.');
+      if (+v.pendants) details.push('люстры — '+Number(v.pendants)+' шт.');
+      const length = Number(v.strips.replace(',', '.'));
+      if (length) details.push('световые линии — '+edit(length)+' м');
+      return 'Комната '+(i+1)+' · '+money(total)+'\n'+details.join(', ');
+    });
+    return ['Фанис, здравствуйте! Хочу уточнить стоимость потолка.', ...lines,
+      'Предварительный расчёт на сайте — '+money(sum)+'. Стоимость самих светильников и люстр не включена.'].join('\n\n');
+  }
+
+  async function copyEstimate() {
+    const message = text.value;
+    try {
+      await navigator.clipboard.writeText(message);
+      if (text.value !== message) return;
+      copy.textContent = panelCopy.textContent = 'Скопировано';
+      status.textContent = help.textContent = 'Расчёт скопирован. Вставьте его в чат с Фанисом.';
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(clearFeedback,3500);
+    } catch {
+      // Manual selection also works in browsers without clipboard access.
+      if (!text.closest('dialog').open) discuss.click();
+      text.focus();
+      text.select();
+      text.setSelectionRange(0,text.value.length);
+      help.textContent = 'Скопируйте выделенный текст вручную.';
+    }
+  }
+  copy.addEventListener('click',copyEstimate);
+  panelCopy.addEventListener('click',copyEstimate);
 
   function calculate() {
     const area = current.bySides
@@ -245,10 +346,16 @@
       sum += room.total;
     });
     const invalid = rooms.findIndex(room => !Number.isFinite(room.total));
+    clearFeedback();
+    discuss.disabled = copy.disabled = invalid >= 0;
+    text.value = invalid < 0 ? formatEstimate(sum) : '';
     const dimensions = find('#dimensions');
     find('#amount').textContent = invalid < 0 ? money(sum) : '—';
     if (invalid >= 0) {
-      if (!Number.isFinite(area)) {
+      const missing = current.bySides ? !current.values.length || !current.values.width : !current.values.area;
+      if (missing) {
+        dimensions.textContent = current.bySides ? 'Укажите длину и ширину' : 'Укажите площадь комнаты';
+      } else if (!Number.isFinite(area)) {
         dimensions.textContent = current.bySides ? 'Введите длину и ширину от 0,01 до 100 м.' : 'Введите площадь от 0,01 до 10 000 м².';
       } else {
         dimensions.textContent = !Number.isFinite(total) ? 'Проверьте количество светильников и длину линий.' : 'Проверьте комнату № ' + (invalid + 1) + '.';

@@ -10,9 +10,9 @@
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=33">
-  <script defer src="main.js?v=33"></script>
-  <script defer src="calculator.js?v=29"></script>
+  <link rel="stylesheet" href="style.css?v=34">
+  <script defer src="main.js?v=34"></script>
+  <script defer src="calculator.js?v=34"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -318,9 +318,9 @@
             <button id="by-sides" aria-pressed="false">Длина и ширина</button>
           </div>
           <div class="sizes">
-            <label>Площадь, м²<input id="area" inputmode="decimal" value="20"></label>
-            <label hidden>Длина, м<input id="length" inputmode="decimal"></label>
-            <label hidden>Ширина, м<input id="width" inputmode="decimal"></label>
+            <label>Площадь, м²<input id="area" placeholder="—" inputmode="decimal" value="20"></label>
+            <label hidden>Длина, м<input id="length" placeholder="—" inputmode="decimal"></label>
+            <label hidden>Ширина, м<input id="width" placeholder="—" inputmode="decimal"></label>
             <span id="ceiling-rate"></span>
           </div>
           <div class="lighting-options">
@@ -369,8 +369,13 @@
           <p id="calc-label">Примерная стоимость</p>
           <output id="amount" for="area length width spots pendants strips" aria-labelledby="calc-label"></output>
           <p id="dimensions" aria-live="polite"></p>
-          <p id="note">Цены для примера. Учитываем монтаж освещения. Сами светильники и&nbsp;люстры оплачиваются отдельно. Точную сумму назовём после замера.</p>
         </div>
+        <div class="calc-actions">
+          <button class="primary" data-view="estimate">Обсудить расчёт с мастером</button>
+          <button class="copy-action" type="button">Скопировать расчёт</button>
+        </div>
+        <p id="note">Цены для примера. Монтаж освещения учтён, светильники и люстры оплачиваются отдельно. Точную сумму назовём после замера.</p>
+        <div class="sr" id="copy-status" role="status"></div>
       </div>
     </section>
 
@@ -437,6 +442,12 @@
         </div>
       </div>
     </section>
+    <section data-pane="estimate" hidden>
+      <p>Скопируйте расчёт и вставьте его в чат с Фанисом или обсудите детали по телефону.</p>
+      <textarea id="estimate-text" readonly rows="6" aria-label="Предварительный расчёт"></textarea>
+      <button class="copy-action" type="button">Скопировать расчёт</button>
+      <p id="copy-help" role="status"></p>
+    </section>
     <section data-pane="measure" hidden>
       <p>Позвоните или напишите Фанису, чтобы договориться о времени замера.</p>
     </section>
@@ -445,7 +456,10 @@
         <img id="example" alt="" src="images/lines.webp">
         <span id="example-title"></span>
       </div>
-      <p>Расскажите Фанису о комнате и освещении. В MAX можно приложить скриншот примера.</p>
+      <p>Скопируйте ссылку на фото и отправьте Фанису в MAX. Укажите примерную площадь комнаты.</p>
+      <button id="copy-photo" class="copy-action" type="button">Скопировать ссылку на фото</button>
+      <input id="photo-link" type="text" aria-label="Ссылка на фото" readonly hidden>
+      <p id="photo-status" role="status"></p>
     </section>
     <a class="primary call" href="tel:+79869314220"><svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20</a>
     <a class="secondary chat-link" href="https://max.ru/u/f9LHodD0cOJb4Q8lzhCL10QOFyxSSEVNEKs0bA8lJJKU5DxKxEunkUL1U38" rel="noopener noreferrer" target="_blank">Написать в MAX</a>
