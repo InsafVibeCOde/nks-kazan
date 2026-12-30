@@ -542,3 +542,23 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .sample figcaption {min-height:4.35em}
   .plan {margin:14px auto 18px;max-width:380px}
 }
+
+.plan-board {position:relative}
+.fixtures {position:absolute;inset:0;margin:auto}
+.fixtures button {
+  position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;
+  display:grid;place-items:center;touch-action:none;cursor:grab;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.fixtures button::before {
+  content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid #53422e;
+  background:#ffe3a3;box-shadow:0 1px 4px #8d63312b
+}
+.fixtures .pendant::before {
+  width:24px;height:24px;background:radial-gradient(#c89445 25%,#53422e 27% 31%,#fff3d4 34%)
+}
+.fixtures button.moving {cursor:grabbing;z-index:2}
+.fixtures button:is(:focus-visible,.moving)::before {outline:2px solid #80502a;outline-offset:4px}
+.plan-tools {text-align:center;font-size:14px;color:var(--muted);margin-top:8px}
+#reset-plan {min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+#reset-plan:disabled {opacity:.55;cursor:default;text-decoration:none}

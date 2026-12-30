@@ -32,8 +32,8 @@
       calculate();
     }));
     input.addEventListener('blur', () => {
-      if (!input.value.trim()) input.value = '0';
-      calculate();
+      // Empty counts already calculate as zero. Keep any active pointer capture.
+      if (!input.value.trim()) input.value = current.values[input.id] = '0';
     });
     return {input, buttons, hint:row.querySelector('small')};
   });
@@ -59,6 +59,7 @@
   function addRoom() {
     const button = document.createElement('button');
     const room = {
+      positions:{},
       bySides:current?.bySides ?? false,
       values:{area:rooms.length ? '' : '20', length:'', width:'', spots:'0', pendants:'0', strips:'0'},
       button
@@ -79,6 +80,91 @@
     find(current.bySides ? '#length' : '#area').focus();
   });
 
+  const board = find('.plan-board');
+  const fixtures = find('.fixtures');
+  const reset = find('#reset-plan');
+  let drag;
+  const bound = (n, margin) => Math.max(margin, Math.min(1-margin,n));
+
+  function place(button, x, y, save = true) {
+    const margin = button.classList.contains('pendant') ? 14 : 8;
+    const point = {
+      x:bound(x, Math.min(.45,margin/fixtures.clientWidth)),
+      y:bound(y, Math.min(.45,margin/fixtures.clientHeight))
+    };
+    button.style.left = point.x*100 + '%';
+    button.style.top = point.y*100 + '%';
+    if (save) {
+      current.positions[button.dataset.key] = point;
+      reset.disabled = false;
+    }
+  }
+
+  function renderFixtures(spots, pendants, strips, w, h) {
+    drag = null;
+    fixtures.replaceChildren();
+    fixtures.style.width = w/9 + '%';
+    fixtures.style.height = h/6 + '%';
+    const keys = new Set();
+    function add(kind, index, x, y) {
+      const button = document.createElement('button');
+      const key = kind + index;
+      keys.add(key);
+      button.className = kind;
+      button.dataset.key = key;
+      button.setAttribute('aria-label', (kind === 'spot' ? 'Светильник ' : 'Люстра ') + (index+1));
+      button.setAttribute('aria-describedby','plan-help');
+      fixtures.append(button);
+      const point = current.positions[key] || {x,y};
+      place(button,point.x,point.y,false);
+    }
+    const top = Math.ceil(spots/2);
+    for (let i=0;i<spots;i++) {
+      const x = ((i<top ? i : i-top)+.5)/(i<top ? top : spots-top);
+      const y = spots===1 && !pendants && !strips ? .5 : (i<top ? .15 : .85);
+      add('spot',i,x,y);
+    }
+    for (let i=0;i<pendants;i++) add('pendant',i,(i+.5)/pendants,.5);
+    for (const key in current.positions) if (!keys.has(key)) delete current.positions[key];
+    find('.plan-tools').hidden = !keys.size;
+    reset.disabled = !Object.keys(current.positions).length;
+  }
+
+  // Only the fixtures capture touch. Swiping empty space still scrolls the page.
+  fixtures.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || !e.target.matches('button')) return;
+    const rect = fixtures.getBoundingClientRect();
+    const button = e.target;
+    drag = {button,id:e.pointerId,rect,
+      dx:e.clientX-rect.left-button.offsetLeft, dy:e.clientY-rect.top-button.offsetTop};
+    button.setPointerCapture(e.pointerId);
+    button.classList.add('moving');
+  });
+  fixtures.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const {button,rect,dx,dy} = drag;
+    place(button,(e.clientX-rect.left-dx)/rect.width,(e.clientY-rect.top-dy)/rect.height);
+  });
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+    fixtures.addEventListener(event, e => {
+      if (drag?.id !== e.pointerId) return;
+      drag.button.classList.remove('moving');
+      drag = null;
+    });
+  }
+  fixtures.addEventListener('keydown', e => {
+    const step = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const b = e.target;
+    place(b,parseFloat(b.style.left)/100+step[0]*.025,parseFloat(b.style.top)/100+step[1]*.025);
+  });
+  reset.addEventListener('click', () => {
+    current.positions = {};
+    calculate();
+  });
+
   // Indicative top view, not an installation drawing.
   function drawPlan(area, valid) {
     const canvas = find('.plan canvas');
@@ -90,17 +176,18 @@
     const width = current.bySides ? num('width') : area / length;
     const dense = spots + pendants > 80 || strips > 16 * Math.max(length,width);
     const message = !valid ? 'Проверьте параметры комнаты' : dense ? 'Слишком много элементов для схемы' : '';
-    canvas.hidden = !!message;
+    board.hidden = !!message;
+    if (message) find('.plan-tools').hidden = true;
     caption.textContent = message || 'Комната ' + (rooms.indexOf(current)+1) + ' · ' +
       (current.bySides ? edit(length)+' × '+edit(width)+' м' : fmt(area)+' м²') + ' · Условная схема';
     if (message) return;
     canvas.setAttribute('aria-label', caption.textContent + '. Светильники: '+spots+', люстры: '+pendants+', линии: '+edit(strips)+' м');
-    ctx.clearRect(0,0,900,412);
+    ctx.clearRect(0,0,900,600);
     const long = Math.max(length,width), short = Math.min(length,width);
-    const scale = Math.min(835/long,350/short,110);
+    const scale = Math.min(835/long,530/short,170);
     const w = Math.max(118,long*scale), h = Math.max(78,short*scale);
     ctx.save();
-    ctx.translate(450-w/2,206-h/2);
+    ctx.translate(450-w/2,300-h/2);
     ctx.fillStyle='#f9f8f4';
     ctx.fillRect(0,0,w,h);
     ctx.strokeStyle='#827665';
@@ -119,27 +206,7 @@
       ctx.fillStyle='#fff7d4';
       ctx.fillRect(w*.08,y-2,w*size/long,4);
     }
-    function circle(x,y,r,fill) {
-      ctx.beginPath();
-      ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.fillStyle=fill;
-      ctx.fill();
-      ctx.strokeStyle='#53422e';
-      ctx.lineWidth=2.4;
-      ctx.stroke();
-    }
-    for(let i=0;i<spots;i++){
-      const top = Math.ceil(spots/2);
-      const count = i<top ? top : spots-top;
-      const x=w*((i<top?i:i-top)+.5)/count;
-      const y=spots===1 && !pendants && !strips ? h/2 : h*(i < top ? .135 : .865);
-      circle(x,y,Math.min(11,w/count*.34,h*.085),'#ffe6a1');
-    }
-    for(let i=0;i<pendants;i++){
-      const x=w*(i+.5)/pendants, r=Math.min(28,w/pendants*.32,h*.18);
-      circle(x,h/2,r,'#fff3d4');
-      circle(x,h/2,r*.43,'#c89445');
-    }
+    renderFixtures(spots, pendants, strips, w, h);
     if (!spots && !pendants && !strips) {
       ctx.fillStyle='#6b5e4c';
       ctx.font='500 40px Manrope, sans-serif';
@@ -206,7 +273,7 @@
   });
   root.addEventListener('input', calculate);
   find('#add-room').addEventListener('click', addRoom);
-  addRoom();
   root.hidden = false;
+  addRoom();
   document.querySelector('a[href="#calculator"]').hidden = false;
 })();

@@ -9,9 +9,9 @@
   <meta name="description" content="Натяжные потолки в Казани. Посмотрите наши работы в гостиных, кухнях и коридорах. Бесплатный замер. Цену фиксируем в договоре.">
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=23">
-  <script defer src="main.js?v=23"></script>
-  <script defer src="calculator.js?v=23"></script>
+  <link rel="stylesheet" href="style.css?v=24">
+  <script defer src="main.js?v=24"></script>
+  <script defer src="calculator.js?v=24"></script>
 </head>
 <body class="opening">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -219,8 +219,15 @@
           </div>
         </div>
         <figure class="plan">
-          <canvas width="900" height="412" role="img"></canvas>
+          <div class="plan-board">
+            <canvas width="900" height="600" role="img"></canvas>
+            <div class="fixtures"></div>
+          </div>
           <figcaption></figcaption>
+          <div class="plan-tools" hidden>
+            <p id="plan-help">Перетащите светильники и люстры по схеме.</p>
+            <button id="reset-plan">Сбросить расстановку</button>
+          </div>
         </figure>
         <div class="estimate">
           <p id="calc-label">Примерная стоимость</p>
