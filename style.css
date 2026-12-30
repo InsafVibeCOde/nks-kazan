@@ -35,17 +35,18 @@
 
 :root {
   --display:"Cormorant Garamond",Georgia,serif;
-  --paper:#f6f2ea;
-  --stone:#eee8dc;
-  --ink:#262624;
-  --muted:#595950;
-  --accent:#365b4a;
-  --hover:#2f4a3f;
+  --paper:#f8f6ef;
+  --stone:#f1eae0;
+  --sage:#e7eee8;
+  --ink:#202d2a;
+  --muted:#505c56;
+  --accent:#306052;
+  --hover:#1b5145;
   --on-dark:#fff;
-  --action:#2f4a3f;
-  --action-hover:#365b4a;
-  --deep:#262624;
-  --hair:#d8d2c5;
+  --action:#214c41;
+  --action-hover:#173c33;
+  --deep:#1e302c;
+  --hair:#cdd5cc;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --edge:max(5vw,50vw - 650px,env(safe-area-inset-left),env(safe-area-inset-right));
   --header:clamp(62px,4.75vw,76px);
@@ -70,7 +71,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 .header,.brand,.phone,nav,.primary,.viewer-nav,.viewer-bar {display:flex;align-items:center}
 .header {height:var(--header);justify-content:space-between;background:var(--paper);padding-inline:var(--edge)}
 /* The client supplied a square logo and a horizontal layout reference. */
-.brand {width:clamp(138px,10.5vw,166px);min-height:44px;mix-blend-mode:multiply}
+.brand {width:130px;min-height:44px}
 .brand > svg {width:100%;height:auto}
 .phone {min-height:44px;order:1;gap:.7em;font-size:clamp(17px,1.32vw,22px);font-weight:650;letter-spacing:-.02em;white-space:nowrap}
 .phone svg {stroke-width:1.9;color:var(--accent)}
@@ -127,7 +128,6 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 }
 @media(max-width:760px){
   :root {--header:56px}
-  .brand {width:clamp(104px,33vw,132px);flex-shrink:0}
   .phone {font-size:clamp(15px,4.25vw,17px);min-height:44px;letter-spacing:-.025em}
   .phone svg {display:none}
   .menu {margin-left:clamp(6px,2.4vw,16px)}
@@ -355,10 +355,9 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   @starting-style {nav.open {opacity:0;transform:translateY(-5px)}}
 }
 
-/* Cream paper, ink and the green of the client's Canva layout. */
-:root {--space:clamp(62px,6.8vw,104px)}
+/* Page sections */
+:root {--space:clamp(48px,4.5vw,72px)}
 .header {height:76px;border-bottom:1px solid var(--hair);gap:18px}
-.brand {width:130px;filter:grayscale(1) sepia(.45) hue-rotate(90deg) contrast(1.28) brightness(1.1)}
 nav {gap:clamp(15px,1.6vw,25px)}
 nav a {color:var(--muted)}
 nav :is(a,button) {font-size:14px;font-weight:500}
@@ -369,31 +368,29 @@ nav :is(a,button) {font-size:14px;font-weight:500}
   font-size:15px;font-weight:620;background:var(--action);color:white;
   border:1px solid transparent;border-radius:2px;padding:12px 1.55em;line-height:1.3
 }
-.primary.book {order:2;min-height:44px;font-size:14px;padding-inline:1.3em}
 .secondary {background:none;border-color:#8f978d;color:var(--action)}
 .secondary:hover {background:var(--stone)}
 .call {display:flex;font-size:18px}
 .hero {
-  display:grid;grid-template-columns:53% 42%;justify-content:space-between;
-  padding:clamp(40px,4.1vw,76px) var(--edge) var(--space)
+  display:grid;grid-template-columns:56% 38%;align-items:center;justify-content:space-between;
+  padding:clamp(44px,4.7vw,74px) var(--edge)
 }
 h1,h2,h3,.solution-title,.project-title,.contact-phone {font:500 1em/1.04 var(--display);letter-spacing:-.015em}
-h1 {font-size:clamp(56px,6.45vw,92px);line-height:1;max-width:7.5em;text-wrap:balance}
-h1 small {display:block;font:750 11px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--action);margin-bottom:22px}
+h1 {font-size:clamp(44px,5.95vw,86px);line-height:.99;letter-spacing:-.024em}
+h1 em {display:block}
 h1 em,h2 em {color:var(--action)}
-.offer p,.introduction p,.feature p,.contact-inner p {font-size:clamp(16px,1.28vw,19px);line-height:1.62;color:var(--muted);max-width:44ch;margin-top:22px;text-wrap:pretty}
-.offer {align-self:center}
-.offer p {margin:0;max-width:36ch;font-size:clamp(17px,1.6vw,24px);line-height:1.45;letter-spacing:-.02em}
-.promises {
-  display:flex;justify-content:space-between;border-top:1px solid var(--hair);
-  list-style:none;padding:18px 0 0;margin:26px 0;gap:8px
+.introduction p,.feature p,.contact-inner p {font-size:clamp(16px,1.28vw,19px);line-height:1.62;color:var(--muted);max-width:44ch;margin-top:22px;text-wrap:pretty}
+.actions {display:flex;gap:12px;margin-top:clamp(24px,2vw,34px);text-align:center}
+.promises {margin:0;padding:0;list-style:none}
+.promises li {
+  display:flex;align-items:center;gap:clamp(12px,1.1vw,18px);padding-block:clamp(14px,1.18vw,20px);
+  font-size:clamp(15px,1.22vw,18px);line-height:1.4;letter-spacing:-.01em;text-wrap:pretty
 }
-.promises li {font-size:clamp(13px,1.05vw,16px);font-weight:650}
-.promises span {display:block;color:var(--muted);font-size:.9em;font-weight:450;margin-top:5px}
-.actions {display:flex;gap:12px;text-align:center}
+.promises li+li {border-top:1px solid var(--hair)}
+.promises svg {stroke-width:1.45;color:var(--accent);width:26px;height:26px}
 .primary:focus-visible,.secondary:focus-visible {outline-color:var(--action)}
 #works,#types,#master,#process,.feature,.calc-inner,.faq-inner {padding:var(--space) var(--edge)}
-#works {background:var(--stone)}
+#works,#faq {background:var(--sage)}
 main h2,#works-title,#calc-heading,#faq-title,#contact-title {
   font:500 clamp(44px,4.65vw,68px)/1.04 var(--display);
   letter-spacing:-.018em;margin:0;text-wrap:balance
@@ -424,7 +421,7 @@ dialog[data-active=photos] h2 {font-size:26px}
 .lighting-toggle button {font-size:15px;padding:12px 1.45em;border:1px solid var(--action);color:var(--action);min-height:46px}
 .lighting-toggle [aria-pressed=true] {color:white;background:var(--action)}
 #types,#contacts {background:var(--deep);color:var(--paper)}
-#types h2 em,#contacts em {color:#c4d2bf}
+#contacts em {color:#c0d6c9}
 .choices {grid-template-columns:repeat(3,1fr);margin-top:42px;gap:46px 26px}
 .choices button {min-width:0;display:flex;flex-direction:column;align-items:start;border:none;padding:0;justify-content:start;color:inherit;cursor:zoom-in}
 .choices img {aspect-ratio:1.6;height:auto;transition:opacity .25s}
@@ -432,6 +429,12 @@ dialog[data-active=photos] h2 {font-size:26px}
 .choices button:focus-visible,#contacts a:focus-visible {outline-color:var(--paper)}
 .solution-title {font-size:clamp(26px,2.35vw,38px);margin:18px 0 10px}
 .solution-copy {color:#d2cec4;font-size:15px;line-height:1.6;max-width:42ch;text-wrap:pretty}
+/* One baseline for landscape, square and portrait originals. */
+.detail-row {grid-column:1/-1;display:grid;grid-template-columns:4fr 3fr 2.25fr;gap:inherit}
+.detail-row img {aspect-ratio:4/3}
+.detail-row [data-photo="images/hatches.jpg"] img {aspect-ratio:1}
+.choices .grilles img {aspect-ratio:3/4;object-fit:contain}
+.grilles .solution-copy {display:none}
 #master {grid-template-columns:48% 44%}
 .master-photo {height:auto;aspect-ratio:1.1}
 .master-call {display:inline-block;font-size:20px;color:var(--action);margin-top:20px;font-weight:650;padding-block:8px}
@@ -440,7 +443,6 @@ dialog[data-active=photos] h2 {font-size:26px}
 .steps li {border-top:1px solid #bcb6a9;padding-top:20px;line-height:1.6;color:var(--muted);counter-increment:item;font-size:15px}
 .steps li::before {content:counter(item,decimal-leading-zero);font-size:14px;color:var(--action)}
 .steps h3 {font-size:clamp(27px,2.1vw,34px);color:var(--ink);margin:22px 0 12px}
-#faq {background:var(--stone)}
 .faq-inner {display:grid;grid-template-columns:35% 60%;justify-content:space-between}
 #faq details {grid-column:2}
 #faq-title {grid-row:1/8;align-self:start}
@@ -456,30 +458,27 @@ dialog[data-active=photos] h2 {font-size:26px}
 .contact-base a {padding-block:12px}
 @media(max-width:1150px){
   .header {height:var(--header);gap:0}
-  .primary.book {display:none}
-  .promises {flex-wrap:wrap}
-  .promises li {max-width:30%}
-  .promises span {display:none}
+  .hero {grid-template-columns:54% 42%}
+  .promises li {font-size:14px;padding-block:12px;gap:10px}
   .actions>* {padding-inline:1em;font-size:14px}
-  .hero {grid-template-columns:50% 47%}
   .steps {grid-template-columns:repeat(2,1fr)}
-  .projects,.choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choices {column-gap:18px}
+  .solution-title {font-size:clamp(22px,2.4vw,28px)}
   .faq-inner {display:block}
   #faq-title {margin-bottom:24px}
 }
 @media(max-width:760px) {
-  :root {--space:38px;--edge:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--header:62px}
-  .brand {width:clamp(94px,28vw,126px)}
+  :root {--space:34px;--edge:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--header:62px}
+  .brand {width:clamp(96px,29vw,126px);flex-shrink:0}
   .phone {font-size:clamp(14px,4vw,17px)}
-  .hero {display:flex;flex-direction:column;padding-block:24px 30px}
-  h1 {font-size:clamp(42px,12vw,70px);max-width:8em;line-height:1.01;text-wrap:balance}
-  h1 small {font-size:10px;margin-bottom:13px;letter-spacing:.14em}
-  .offer p {display:none}
-  .offer {margin-top:22px;order:2;align-self:stretch;display:flex;flex-direction:column-reverse}
-  .promises {margin:18px 0 0;padding-top:13px;justify-content:space-around;gap:0;text-align:center}
-  .promises li {max-width:10em;flex:1;padding-inline:6px;font-size:clamp(12px,3.3vw,15px);font-weight:550;text-wrap:balance}
-  .promises li+li {border-left:1px solid var(--hair)}
-  .actions {gap:8px}
+  .hero {display:flex;flex-direction:column;align-items:stretch;padding-block:32px 24px}
+  h1 {font-size:clamp(34px,10.6vw,70px);line-height:1.01}
+  .promises {margin-top:18px}
+  .promises li {padding-block:10px;font-size:clamp(13px,3.65vw,16px);gap:11px}
+  .promises li:last-child {padding-bottom:0}
+  .promises svg {width:21px;height:21px}
+  .actions {gap:8px;margin-top:20px}
   .actions>* {flex:auto;padding:10px 5px;font-size:clamp(12px,3.45vw,16px);min-height:47px}
   main h2,#works-title,#calc-heading,#faq-title,#contact-title {font-size:clamp(36px,9.8vw,52px)}
   .works-intro {align-items:start;gap:8px;margin-bottom:14px}
@@ -497,10 +496,16 @@ dialog[data-active=photos] h2 {font-size:26px}
   .lighting-toggle button {font-size:14px;flex:1}
   .variants {gap:7px;margin-top:10px}
   .variants button {height:clamp(44px,12vw,72px)}
-  .choices {gap:23px 12px;margin-top:24px}
-  .choices img {aspect-ratio:1.34}
-  .choices button:last-child {grid-column:1/-1}
-  .choices button:last-child img {aspect-ratio:2.5}
+  .choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:24px}
+  .choices button:not(.grilles) img {aspect-ratio:1.34}
+  .detail-row {display:contents}
+  .choices .grilles {
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto;align-content:center;gap:10px 12px
+  }
+  .grilles img {grid-row:1/3;align-self:center}
+  .grilles .solution-title {align-self:end;margin:0}
+  .grilles .solution-copy {display:block;font-size:clamp(14px,3.5vw,17px);line-height:1.46}
   .solution-title {font-size:clamp(21px,5.7vw,30px);margin:10px 0 0}
   .master-photo {aspect-ratio:1.85}
   .master-call {margin-top:8px;font-size:18px}
@@ -513,14 +518,10 @@ dialog[data-active=photos] h2 {font-size:26px}
   .contact-base {font-size:12px;gap:6px;margin-top:26px;padding-top:6px}
   .contact-phone {margin-top:16px}
 }
-:root {--space:clamp(48px,4.5vw,72px)}
-.hero {padding-block:clamp(54px,5.3vw,84px)}
 .choices {row-gap:30px}
 #solution-note {color:#eee8dc;font-size:15px;max-width:65ch}
 dialog:has(#solution-note:not([hidden])) #full {height:min(60svh,calc(94svh - 260px))}
 @media(max-width:760px){
-  :root {--space:34px}
-  .hero {padding-block:32px 24px}
   .choices {row-gap:20px}
   #solution-note {margin:10px var(--edge) 0;font-size:14px}
   [data-pane=photos]:not([hidden]) {grid-template-rows:minmax(100px,1fr) auto auto}
