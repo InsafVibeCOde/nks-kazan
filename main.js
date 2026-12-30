@@ -3,7 +3,6 @@ const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
 const panel = document.querySelector('#panel');
 const full = document.querySelector('#full');
-const lighting = [...document.querySelectorAll('[data-photo]')];
 const projects = [...document.querySelectorAll('.project')];
 const filters = [...document.querySelectorAll('[data-filter]')];
 const caption = document.querySelector('#caption');
@@ -11,7 +10,6 @@ let viewerItems = null;
 let viewerIndex = 0;
 const labels = {
   photos: 'Наши работы',
-  types: 'Виды потолков',
   measure: 'Бесплатный замер',
   estimate: 'Обсудить расчёт',
   price: 'Обсудить цену'
@@ -109,8 +107,8 @@ function updateViewer() {
   if (panel.open) reveal(caption);
   full.alt = item.alt;
   const note = document.querySelector('#solution-note');
-  note.hidden = viewerItems !== lightingPhotos;
-  note.textContent = note.hidden ? '' : item.alt;
+  note.hidden = !item.note;
+  note.textContent = item.note || '';
   caption.textContent = item.title;
 }
 
@@ -129,7 +127,7 @@ function openPanel(key, collection = null, index = 0) {
   panel.dataset.active = key;
   viewerItems = collection;
   viewerIndex = index;
-  document.querySelector('#panel-title').textContent = collection === lightingPhotos ? labels.types : labels[key];
+  document.querySelector('#panel-title').textContent = collection?.[index]?.category || labels[key];
   panel.querySelectorAll('[data-pane]').forEach(pane => {
     pane.hidden = pane.dataset.pane !== key;
   });
@@ -154,14 +152,34 @@ document.querySelectorAll('[data-view]').forEach(button => {
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => openPanel(button.dataset.view));
 });
-const lightingPhotos = lighting.map(button => ({
-  src: button.dataset.photo,
-  title: button.querySelector('.solution-title').textContent,
-  alt: button.querySelector('.solution-copy').textContent
-}));
-lighting.forEach((button, index) => {
-  button.addEventListener('click', () => openPanel('photos', lightingPhotos, index));
+// Without JavaScript the three collections remain readable in sequence.
+const catalogSwitch = document.querySelector('.catalog-switch');
+const categories = [...catalogSwitch.querySelectorAll('button')];
+const groups = categories.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+categories.forEach((tab, index) => {
+  const group = groups[index];
+  group.hidden = index !== 0;
+  const entries = [...group.querySelectorAll('[data-photo]')];
+  const photos = entries.map(entry => ({
+    category: tab.textContent,
+    src: entry.dataset.photo,
+    alt: entry.querySelector('img').alt,
+    title: entry.querySelector('.solution-title').textContent,
+    note: entry.querySelector('.solution-copy').textContent
+  }));
+  entries.forEach((entry, i) => {
+    entry.addEventListener('click', () => openPanel('photos', photos, i));
+  });
+  tab.addEventListener('click', () => {
+    if (!group.hidden) return;
+    categories.forEach((control, i) => {
+      control.setAttribute('aria-pressed', String(i === index));
+      groups[i].hidden = i !== index;
+    });
+    reveal(group);
+  });
 });
+catalogSwitch.hidden = false;
 
 const variants = [...document.querySelectorAll('.variants button')];
 const lightButtons = [...document.querySelectorAll('[data-light]')];

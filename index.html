@@ -10,8 +10,8 @@
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=34">
-  <script defer src="main.js?v=34"></script>
+  <link rel="stylesheet" href="style.css?v=35">
+  <script defer src="main.js?v=35"></script>
   <script defer src="calculator.js?v=34"></script>
 </head>
 <body id="top">
@@ -222,55 +222,64 @@
     </section>
 
     <section id="types" aria-labelledby="types-title">
-      <h2 id="types-title">Потолки, свет и детали</h2>
-      <div class="choices">
-        <button data-photo="images/twin.jpg" aria-haspopup="dialog">
-          <img src="images/twin.jpg" alt="" loading="lazy">
-          <span class="solution-title">Скрытые карнизы</span>
-          <span class="solution-copy" hidden>Встраиваем карниз в потолок. Для тюля и плотных штор можно сделать два ряда.</span>
+      <div class="catalog-heading">
+        <h2 id="types-title">Потолки, свет и детали</h2>
+        <div class="catalog-switch" role="group" aria-label="Разделы каталога" hidden>
+          <button aria-pressed="true" aria-controls="catalog-ceilings">Потолки</button>
+          <button aria-pressed="false" aria-controls="catalog-lights">Освещение</button>
+          <button aria-pressed="false" aria-controls="catalog-details">Детали</button>
+        </div>
+      </div>
+      <div class="choices" id="catalog-ceilings" role="group" aria-label="Потолки">
+        <button data-photo="images/wall.webp" aria-haspopup="dialog">
+          <span class="sample"><img src="images/wall.webp" width="2050" height="1153" alt="Подсветка по краю потолка в ванной с двумя светильниками" loading="lazy"></span>
+          <span class="solution-title">Парящий потолок</span>
+          <span class="solution-copy">Скрытая лента мягко подсвечивает стены по периметру.</span>
         </button>
         <button data-photo="images/shadow-profile.jpg" aria-haspopup="dialog">
-          <img src="images/shadow-profile.jpg" alt="" loading="lazy">
+          <span class="sample"><img src="images/shadow-profile.jpg" width="1800" height="1350" alt="Тёмный зазор огибает выступ стены" loading="lazy"></span>
           <span class="solution-title">Теневой профиль</span>
-          <span class="solution-copy" hidden>Между стеной и потолком остаётся узкая тень. Стык выглядит аккуратно без плинтуса.</span>
+          <span class="solution-copy">У стены остаётся тонкий зазор. Плинтус не нужен.</span>
         </button>
-        <button data-photo="images/wall.webp" aria-haspopup="dialog">
-          <img src="images/wall.webp" alt="" loading="lazy">
-          <span class="solution-title">Парящий потолок</span>
-          <span class="solution-copy" hidden>Прячем ленту по периметру. Свет ложится на стену, и край потолка кажется невесомым.</span>
+        <button data-photo="images/spot.webp" aria-haspopup="dialog">
+          <span class="sample"><img src="images/spot.webp" width="2050" height="1537" alt="Белое матовое полотно с точечными светильниками" loading="lazy"></span>
+          <span class="solution-title">Матовый потолок</span>
+          <span class="solution-copy">Белое полотно без ярких бликов от ламп и окон.</span>
         </button>
+      </div>
+      <div class="choices" id="catalog-lights" role="group" aria-label="Освещение">
         <button data-photo="images/line-pair.jpg" aria-haspopup="dialog">
-          <img src="images/line-pair.jpg" alt="" loading="lazy">
+          <span class="sample"><img src="images/line-pair.jpg" width="1440" height="810" alt="Две угловые линии и точечные светильники" loading="lazy"></span>
           <span class="solution-title">Световые линии</span>
-          <span class="solution-copy" hidden>Встраиваем линии вровень с потолком. На фото две угловые линии и точечные светильники.</span>
+          <span class="solution-copy">Линии встроены в потолок и освещают рабочую зону.</span>
         </button>
         <button data-photo="images/track-wide.webp" aria-haspopup="dialog">
-          <img src="images/track-wide.webp" alt="" loading="lazy">
+          <span class="sample"><img src="images/track-wide.webp" width="2050" height="1153" alt="Два ряда светильников на встроенных чёрных шинах" loading="lazy"></span>
           <span class="solution-title">Трековый свет</span>
-          <span class="solution-copy" hidden>Светильники на шине можно направить на шкаф, стол или картину.</span>
+          <span class="solution-copy">Светильники можно повернуть к столу, шкафу или картине.</span>
         </button>
         <button data-photo="images/circle-wide.webp" aria-haspopup="dialog">
-          <img src="images/circle-wide.webp" alt="" loading="lazy">
+          <span class="sample"><img src="images/circle-wide.webp" width="2050" height="1537" alt="Круг света с мягкой подсветкой по краю" loading="lazy"></span>
           <span class="solution-title">Круговая подсветка</span>
-          <span class="solution-copy" hidden>Тёплый свет по контуру круга выделяет центр комнаты.</span>
+          <span class="solution-copy">Тёплый свет по контуру круга выделяет центр комнаты.</span>
         </button>
-        <div class="detail-row">
-          <button data-photo="images/spot.webp" aria-haspopup="dialog">
-            <img src="images/spot.webp" alt="" loading="lazy">
-            <span class="solution-title">Матовый потолок</span>
-            <span class="solution-copy" hidden>Ровное белое полотно без ярких бликов. Здесь в него встроены точечные светильники.</span>
-          </button>
-          <button data-photo="images/hatches.jpg" aria-haspopup="dialog">
-            <img src="images/hatches.jpg" alt="" loading="lazy">
-            <span class="solution-title">Скрытые люки</span>
-            <span class="solution-copy" hidden>Оставляем доступ на чердак или к коммуникациям за потолком. Видна только рамка люка.</span>
-          </button>
-          <button class="grilles" data-photo="images/grilles.jpg" aria-haspopup="dialog">
-            <img src="images/grilles.jpg" width="960" height="1280" alt="" loading="lazy">
-            <span class="solution-title">Магнитные решётки</span>
-            <span class="solution-copy">Для вентиляции и доступа к блокам питания и контроллерам.</span>
-          </button>
-        </div>
+      </div>
+      <div class="choices" id="catalog-details" role="group" aria-label="Детали">
+        <button data-photo="images/twin.jpg" aria-haspopup="dialog">
+          <span class="sample"><img src="images/twin.jpg" width="960" height="1280" alt="Два ряда для тюля и штор в потолочной нише" loading="lazy"></span>
+          <span class="solution-title">Скрытые карнизы</span>
+          <span class="solution-copy">Карниз спрятан в нише, и шторы спускаются прямо от потолка.</span>
+        </button>
+        <button data-photo="images/hatches.jpg" aria-haspopup="dialog">
+          <span class="sample"><img src="images/hatches.jpg" width="1280" height="1280" alt="Два люка рядом с точечными светильниками" loading="lazy"></span>
+          <span class="solution-title">Скрытые люки</span>
+          <span class="solution-copy">Открывают доступ к проводке и трубам за потолком.</span>
+        </button>
+        <button class="grilles" data-photo="images/grilles.jpg" aria-haspopup="dialog">
+          <span class="sample"><img src="images/grilles.jpg" width="960" height="1280" alt="Шесть вариантов круглых вентиляционных решёток" loading="lazy"></span>
+          <span class="solution-title">Магнитные решётки</span>
+          <span class="solution-copy">Для вентиляции и доступа к блоку питания за потолком.</span>
+        </button>
       </div>
     </section>
 
