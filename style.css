@@ -290,6 +290,19 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .frame {height:auto;aspect-ratio:3/2}
   .project-title {font-size:clamp(16px,4.4vw,21px);margin-top:10px}
   .vertical .frame {aspect-ratio:5/4}
+  .projects:has(+ #more-works[aria-expanded=true]) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px clamp(10px,3vw,18px);
+  }
+  .projects:has(+ #more-works[aria-expanded=true]) .project {grid-column:auto}
+  .projects:has(+ #more-works[aria-expanded=true]) .frame {aspect-ratio:1}
+  .projects:has(+ #more-works[aria-expanded=true]) .project-title {
+    margin-top:7px;
+    font-size:clamp(14px,3.7vw,17px);
+    line-height:1.25;
+    text-wrap:balance;
+  }
   .portrait[data-kind="lines"]:not(.vertical) img {object-position:50% 72%}
   .portrait[data-kind="pendant"] img {object-position:50% 28%}
   .viewer-bar {display:grid;grid-template-columns:1fr auto;gap:4px 12px}
