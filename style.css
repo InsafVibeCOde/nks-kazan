@@ -247,8 +247,10 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 .landscape {grid-column:span 7}
 .portrait {grid-column:span 5}
 @media(min-width:761px) {
-  .portfolio:has([data-filter=pendant][aria-pressed=true]) .project {grid-column:span 4}
-  .portfolio:has([data-filter=pendant][aria-pressed=true]) .frame {height:min(27vw,466px)}
+  .portfolio:has([data-filter]:is([data-filter=pendant],[data-filter=track])[aria-pressed=true]) .project {grid-column:span 6}
+  .portfolio:has([data-filter]:is([data-filter=pendant],[data-filter=track])[aria-pressed=true]) .frame {height:min(36vw,600px)}
+  .portfolio:has([data-filter=lines][aria-pressed=true]) .project:nth-child(n+7) {grid-column:span 4}
+  .portfolio:has([data-filter=lines][aria-pressed=true]) .project:nth-child(n+7) .frame {height:min(29vw,490px)}
   [data-kind~="lines"][data-kind~="pendant"] img {object-position:85% 50%}
   [data-kind="pendant"].landscape img {object-position:30% 50%}
 }
@@ -287,7 +289,8 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .project {scroll-margin-bottom:18px}
   .frame {height:auto;aspect-ratio:3/2}
   .project-title {font-size:clamp(16px,4.4vw,21px);margin-top:10px}
-  .portrait[data-kind="lines"] img {object-position:50% 72%}
+  .vertical .frame {aspect-ratio:5/4}
+  .portrait[data-kind="lines"]:not(.vertical) img {object-position:50% 72%}
   .portrait[data-kind="pendant"] img {object-position:50% 28%}
   .viewer-bar {display:grid;grid-template-columns:1fr auto;gap:4px 12px}
   .viewer-info {display:contents}
