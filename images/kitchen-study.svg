@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 461.25" fill="none" stroke="#44655c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke-width=".8" opacity=".45"/>
+    </pattern>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke-width=".5" opacity=".23"/>
+    </pattern>
+    <path id="leaf" d="M0 0Q-11 -9 1 -22Q9 -6 0 0Z" fill="#9caf9c"/>
+    <g id="sprig">
+      <path d="M0 0Q-4 -27 -18 -46M-6 -24L-29 -32M-10 -31L-8 -43M-3 -16L7 -30"/>
+      <use href="#leaf" transform="translate(-17 -45) rotate(-26)"/>
+      <use href="#leaf" transform="translate(-27 -31) rotate(-71) scale(.8)"/>
+      <use href="#leaf" transform="translate(-8 -42) rotate(8) scale(.75)"/>
+      <use href="#leaf" transform="translate(7 -30) rotate(23) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="#f6f5ed" stroke="none" d="M0 0H820V462H0Z"/>
+  <path d="M0 44 295 169V370L0 475Z" fill="#e1e9de"/>
+  <path d="M0 0H657L608 102L604 137L529 141V155L295 169L0 44Z" fill="#cfddd1"/>
+  <path d="M530 141 605 137 608 102 657 0M605 137 620 461M529 141 539 457"/>
+  <path fill="url(#grid)" stroke="none" d="M0 0H820V462H0Z"/>
+  <!-- Light recesses and the ceiling perimeter -->
+  <g stroke="#245345" stroke-width="1.7" fill="#fffefa">
+    <path d="M44 -5H59L193 76 186 78Z"/>
+    <path d="M272 143 408 135 409 139 285 146 303 157 511 146 512 150 301 161Z"/>
+    <path d="M0 44 295 169 529 155M608 102 657 0" fill="none"/>
+  </g>
+  <g stroke-width=".8">
+    <path d="M0 39 213 130M0 49 315 178M262 171 544 154M292 155V380M605 118 620 458M537 141 538 172" opacity=".7"/>
+    <path d="M58 0 237 104M153 56 358 184M243 146 475 132M271 161 566 145M261 136 320 173M612 96 633 96M621 72 640 32" stroke-dasharray="9 6"/>
+    <path d="M52 37 176 109M49 31 55 43M173 103 179 115M52 63 52 26M176 118 176 86M314 116 407 110M314 110V123M407 104V117M316 111l-5 10M410 105l-6 10M314 124v17M407 118v15"/>
+  </g>
+  <!-- Rear wall, cabinetry and fittings -->
+  <path fill="url(#shade)" d="M295 283 403 280V353H295Z"/>
+  <path d="M295 169 530 155 537 446 407 444 403 168 295 173ZM295 173 295 353M295 177 529 169M307 172V289L406 286M350 171 351 288M403 204 530 200M465 161 473 445M407 368 470 368M407 423 471 424" fill="#f9f8f2"/>
+  <path d="M304 289 405 286M403 163 410 443M295 169 530 155M303 175 530 166"/>
+  <path d="M405 296H467L470 368H407Z" fill="#58736a"/>
+  <path d="M407 307H467M413 316H461L462 358H414Z" stroke="#e7ecdf"/>
+  <path d="M410 321H465M421 325 445 348M430 325 452 347" stroke="#fff" stroke-width=".8"/>
+  <path d="M295 350H406V355H295ZM317 349 322 344H362L357 349ZM333 342V317Q333 308 341 310Q347 311 347 320M337 343V333H341M364 344H380"/>
+  <path d="M191 135 224 133 256 151 259 178 248 185 191 162Z" fill="#faf9f3"/>
+  <path d="M191 136 244 156 247 185M244 156 255 151M197 153 246 172M196 157 246 177M196 160 246 180"/>
+  <path d="M256 358 290 355 428 355 428 460H211Z" fill="#fcfaf0"/>
+  <path d="M288 356 202 372H426L428 355M203 377H427M408 376 406 461M349 363H413L410 369H332ZM209 379H403V461" fill="url(#shade)"/>
+  <path d="M0 286 26 285 22 444 0 448M0 289 23 288 19 441 0 444" fill="url(#shade)"/>
+  <path d="M610 206 624 204 628 279 613 281Z" fill="#fff"/>
+  <path d="M624 204 633 230 634 253 628 278M622 138 636 409" stroke-width=".7"/>
+  <!-- Dining table, chairs and flowers -->
+  <path d="M150 445C118 352 212 384 220 420M236 408C250 355 315 388 312 425" fill="#d4dfd3"/>
+  <path d="M112 461C160 410 305 398 325 420Q344 449 273 464Z" fill="#fdfcf6"/>
+  <path d="M285 462Q391 368 366 452L363 461M308 462Q367 414 369 430" fill="#d4dfd3"/>
+  <path d="M173 452 270 426 309 441M130 459 232 427" stroke-width=".7" stroke-dasharray="6 4"/>
+  <path d="M216 389H239L236 427Q228 431 218 427Z" fill="#e8e9da"/>
+  <path d="M219 390 221 427M224 390 225 428M229 390V428M234 390 232 427"/>
+  <use href="#sprig" transform="translate(226 393) rotate(-26) scale(.94)"/>
+  <use href="#sprig" transform="translate(229 392) rotate(30) scale(.83)"/>
+  <use href="#sprig" transform="translate(228 395) rotate(60) scale(.87)"/>
+  <path d="M585 404H603L609 433Q599 439 590 434ZM583 441 614 442 614 447 583 446Z" fill="#fcfaf1"/>
+  <use href="#sprig" transform="translate(593 408) scale(.8)"/>
+  <use href="#sprig" transform="translate(594 409) rotate(42) scale(.95)"/>
+  <path d="M618 304 730 304M666 262 666 355M640 367 791 367M690 333V401M735 292V417" opacity=".35" stroke-width=".7"/>
+</svg>

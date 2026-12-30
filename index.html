@@ -10,8 +10,8 @@
   <link rel="icon" href="images/nks.jpeg" type="image/jpeg">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=32">
-  <script defer src="main.js?v=29"></script>
+  <link rel="stylesheet" href="style.css?v=33">
+  <script defer src="main.js?v=33"></script>
   <script defer src="calculator.js?v=29"></script>
 </head>
 <body id="top">
@@ -49,7 +49,7 @@
     <nav id="nav" aria-label="Основное меню">
       <a href="#works">Работы</a>
       <a href="#types">Решения</a>
-      <a href="#master">О мастере</a>
+      <a href="#master">О нас</a>
       <a href="#process">Этапы</a>
       <a href="#calculator" hidden>Расчёт</a>
       <a href="#faq">Вопросы</a>
@@ -275,13 +275,26 @@
     </section>
 
     <section id="master" aria-labelledby="master-title">
-      <img class="master-photo" src="images/kitchen.webp" width="1280" height="720" loading="lazy" alt="Светлая кухня со встроенными линиями света над рабочей зоной">
-      <div class="introduction">
-        <h2 id="master-title">Меня зовут <em>Фанис</em></h2>
-        <p>Много лет устанавливаю потолки в Казани. От белого полотна под люстру до проектов со встроенным светом и скрытыми карнизами.</p>
-        <p>На замере покажу образцы, помогу расставить свет и подскажу, на чём можно сэкономить.</p>
-        <p>За монтаж отвечаю лично. На работу даю гарантию.</p>
-        <a class="master-call" href="tel:+79869314220">+7 986 931-42-20</a>
+      <div class="about-intro">
+        <h2 id="master-title">О нас</h2>
+        <p>Мы — «Натянем как своим». Много лет работаем в Казани. Берёмся и за простой потолок под люстру, и за проект со встроенным светом и скрытыми карнизами.</p>
+      </div>
+      <div class="study">
+        <img class="master-photo" src="images/kitchen.webp" width="1280" height="720" loading="lazy" alt="Светлая кухня со встроенными линиями света над рабочей зоной">
+        <img class="drawing" src="images/kitchen-study.svg" fetchpriority="low" width="1280" height="720" alt="">
+        <div class="study-controls" hidden>
+          <span class="study-grip" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="42" aria-label="Сравнить эскиз и фото кухни">
+        </div>
+      </div>
+      <div class="about-note">
+        <p>На замере покажу образцы и подскажу, на&nbsp;чём можно сэкономить. За монтаж отвечаю лично.</p>
+        <div class="byline">
+          <span>Фанис</span>
+          <a class="master-call" href="tel:+79869314220" aria-label="Позвонить Фанису по номеру +7 986 931-42-20">
+            <svg aria-hidden="true"><use href="#call"/></svg>+7 986 931-42-20
+          </a>
+        </div>
       </div>
     </section>
 

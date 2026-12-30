@@ -278,3 +278,19 @@ full.addEventListener('pointerup', event => {
   drag = null;
 });
 full.addEventListener('lostpointercapture', () => { drag = null; });
+
+// Keep the finished room visible if the drawing is unavailable.
+const study = document.querySelector('.study');
+const drawing = study.querySelector('.drawing');
+const split = study.querySelector('input');
+function updateStudy() {
+  study.style.setProperty('--split', split.value + '%');
+  split.setAttribute('aria-valuetext', 'Эскиз ' + split.value + '%, фото ' + (100 - split.value) + '%');
+}
+function enableStudy() {
+  updateStudy();
+  study.querySelector('.study-controls').hidden = false;
+  split.addEventListener('input', updateStudy);
+}
+if (drawing.complete && drawing.naturalWidth) enableStudy();
+else drawing.addEventListener('load', enableStudy, {once:true});
