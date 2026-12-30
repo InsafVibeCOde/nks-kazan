@@ -408,6 +408,7 @@ dialog[data-active=photos] h2 {font-size:26px}
 .frame {display:block;overflow:hidden;aspect-ratio:4/3;background:#d9d4ca}
 .frame img,.choices img,.variants img,.light-example img,.contact-photo,.master-photo {display:block;width:100%;height:100%;object-fit:cover}
 .frame img {transition:transform .6s var(--ease-out)}
+.project.entry img {object-position:center top}
 .project-title {display:block;font-size:clamp(24px,2.05vw,34px);margin-top:14px}
 #more-works:not([hidden]) {font-size:15px}
 .feature,#master,#contacts {display:grid;grid-template-columns:38% 56%;justify-content:space-between;align-items:center}
@@ -490,6 +491,7 @@ dialog[data-active=photos] h2 {font-size:26px}
   .project-title {font:550 14px/1.32 Manrope,sans-serif;margin-top:8px;text-wrap:pretty}
   .overview .project-title {font:500 25px/1.08 var(--display)}
   .projects:not(.overview) .frame {aspect-ratio:1}
+  .frame img[src="images/angle.jpg"] {object-position:70% center}
   .feature,#master,#contacts {display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .feature p,.introduction p,.contact-inner p {margin-top:12px;font-size:15px;line-height:1.48}
   .lighting-toggle {margin-top:16px}
