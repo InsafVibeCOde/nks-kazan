@@ -49,7 +49,8 @@
   --hair:#cdd5cc;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --edge:max(5vw,50vw - 650px,env(safe-area-inset-left),env(safe-area-inset-right));
-  --header:clamp(62px,4.75vw,76px);
+  --header:72px;
+  scroll-padding-top:calc(var(--header) + env(safe-area-inset-top));
   font-family:Manrope,Arial,sans-serif;
   font-weight:500;
   color:var(--ink);
@@ -69,7 +70,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 :where(svg:not(.brand svg)) {width:24px;height:24px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 
 .header,.brand,.phone,nav,.primary,.viewer-nav,.viewer-bar {display:flex;align-items:center}
-.header {height:var(--header);justify-content:space-between;background:var(--paper);padding-inline:var(--edge)}
+.header {
+  position:sticky;top:0;z-index:3;
+  height:calc(var(--header) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
+  justify-content:space-between;background:var(--paper);padding-inline:var(--edge)}
 /* The client supplied a square logo and a horizontal layout reference. */
 .brand {width:130px;min-height:44px}
 .brand > svg {width:100%;height:auto}
@@ -115,21 +119,19 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .phone {gap:.5em}
 }
 @media(max-width:1150px){
-  .header {position:relative;z-index:3}
+  :root {--header:62px}
   .phone {order:0;margin-left:auto}
   .menu {display:flex;margin:0 -8px 0 18px}
   .menu svg {width:32px;height:32px;stroke-width:1.9}
   nav {display:none;position:absolute;inset:100% 0 auto;background:var(--paper);width:auto;padding:5px var(--edge) 20px;box-shadow:0 18px 24px #22232612}
-  nav {gap:0;max-height:calc(100dvh - var(--header));overflow-y:auto;grid-template-columns:1fr}
+  nav {gap:0;max-height:calc(100dvh - var(--header) - env(safe-area-inset-top));overflow-y:auto;grid-template-columns:1fr}
   nav.open {display:grid}
   nav :is(a,button) {display:flex;align-items:center;text-align:left;min-height:52px;font-size:18px;border-top:1px solid var(--hair)}
   .menu[aria-expanded=true] > svg > path {display:none}
   .menu[aria-expanded=true] use {display:block}
 }
 @media(max-width:760px){
-  :root {--header:56px}
   .phone {font-size:clamp(15px,4.25vw,17px);min-height:44px;letter-spacing:-.025em}
-  .phone svg {display:none}
   .menu {margin-left:clamp(6px,2.4vw,16px)}
   dialog {padding:34px 22px}
   dialog h2 {margin-right:24px}
@@ -357,12 +359,16 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 
 /* Page sections */
 :root {--space:clamp(48px,4.5vw,72px)}
-.header {height:76px;border-bottom:1px solid var(--hair);gap:18px}
+.header {border-bottom:1px solid var(--hair);gap:18px}
 nav {gap:clamp(15px,1.6vw,25px)}
 nav a {color:var(--muted)}
 nav :is(a,button) {font-size:14px;font-weight:500}
-.phone {font-size:15px;letter-spacing:0}
-.phone svg {display:none}
+.phone {
+  font-size:15px;letter-spacing:0;padding-inline:14px;gap:8px;flex:none;
+  color:white;background:var(--action);border-radius:3px
+}
+.phone svg {width:17px;height:17px;color:inherit}
+.phone:hover,.phone:focus-visible {background:var(--action-hover);color:white}
 .primary,.secondary {
   display:inline-flex;align-items:center;justify-content:center;min-height:52px;
   font-size:15px;font-weight:620;background:var(--action);color:white;
@@ -458,7 +464,7 @@ dialog[data-active=photos] h2 {font-size:26px}
 .contact-base {border-top:1px solid #66685d;margin-top:46px;padding-top:16px;justify-content:space-between;font-size:14px}
 .contact-base a {padding-block:12px}
 @media(max-width:1150px){
-  .header {height:var(--header);gap:0}
+  .header {gap:0}
   .hero {grid-template-columns:54% 42%}
   .promises li {font-size:14px;padding-block:12px;gap:10px}
   .actions>* {padding-inline:1em;font-size:14px}
@@ -472,7 +478,7 @@ dialog[data-active=photos] h2 {font-size:26px}
 @media(max-width:760px) {
   :root {--space:34px;--edge:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--header:62px}
   .brand {width:clamp(96px,29vw,126px);flex-shrink:0}
-  .phone {font-size:clamp(14px,4vw,17px)}
+  .phone {font-size:clamp(14px,4vw,17px);padding-inline:10px;gap:6px}
   .hero {display:flex;flex-direction:column;align-items:stretch;padding-block:32px 24px}
   h1 {font-size:clamp(34px,10.6vw,70px);line-height:1.01}
   .promises {margin-top:18px}
@@ -541,4 +547,10 @@ dialog[data-active=photos] .chat-link {display:none}
 @media(min-width:761px) and (max-width:870px) {
   .actions>* {font-size:13px;padding-inline:8px}
   .works-intro {align-items:start}
+}
+
+@media(max-width:359px) {
+  .brand {width:83px}
+  .phone {padding-inline:7px;gap:4px;letter-spacing:-.02em}
+  .menu {margin-left:3px}
 }
