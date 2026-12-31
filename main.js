@@ -1,6 +1,7 @@
 const header = document.querySelector('.header');
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
+const write = header.querySelector('.write');
 const panel = document.querySelector('#panel');
 const full = document.querySelector('#full');
 const projects = [...document.querySelectorAll('.project')];
@@ -23,13 +24,24 @@ function setMenu(open) {
 }
 
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+write.addEventListener('toggle', () => {
+  if (write.open) reveal(write.querySelector('.write-links'));
+});
+write.addEventListener('focusout', event => {
+  if (event.relatedTarget && !write.contains(event.relatedTarget)) write.open = false;
+});
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
+  if (write.open && (!write.contains(event.target) || event.target.closest('a'))) write.open = false;
 });
 header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && write.open) {
+    write.open = false;
+    write.querySelector('summary').focus();
+  }
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     setMenu(false);
     menu.focus();

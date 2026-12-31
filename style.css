@@ -417,6 +417,24 @@ nav :is(a,button) {font-size:14px;font-weight:500}
 .secondary {background:none;border-color:#8f978d;color:var(--action)}
 .secondary:hover {background:var(--stone)}
 .header-actions .secondary {min-height:44px;padding:0 14px;border-radius:3px}
+.write {position:relative}
+.write summary {gap:6px;cursor:pointer;list-style:none}
+.write summary::-webkit-details-marker {display:none}
+.write summary svg {width:14px;height:14px}
+.write[open] summary {background:var(--sage);border-color:var(--action)}
+.write[open] summary svg {transform:rotate(180deg)}
+.write-links {
+  position:absolute;top:calc(50% + var(--header) / 2 + 6px);right:0;z-index:1;width:180px;padding:4px 12px;
+  background:var(--paper);border:1px solid var(--hair);border-radius:4px;
+  box-shadow:0 8px 22px #1e302c1a;color:var(--action)
+}
+.write-links a {display:flex;align-items:center;min-height:48px;padding-inline:6px;font-size:16px;font-weight:600}
+.write-links a + a {border-top:1px solid var(--hair)}
+.write-links a:focus-visible {outline-offset:-2px}
+@media(hover:hover) {.write-links a:hover {background:var(--sage)}}
+@media(prefers-reduced-motion:no-preference) {
+  .write summary svg {transition:transform .18s ease-out}
+}
 .call {display:flex;font-size:18px}
 .hero {
   display:grid;grid-template-columns:56% 38%;align-items:center;justify-content:space-between;
