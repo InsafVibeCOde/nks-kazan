@@ -1,4 +1,4 @@
-// Временные цены в рублях. Заменить после согласования с Фанисом.
+// Временные цены в рублях. Заменить после согласования.
 (() => {
   const rates = { ceiling: 1000, spots: 500, pendants: 800, strips: 2000 };
   const root = document.querySelector('#calculator');
@@ -293,7 +293,7 @@
       if (length) details.push('световые линии — '+edit(length)+' м');
       return 'Комната '+(i+1)+' · '+money(total)+'\n'+details.join(', ');
     });
-    return ['Фанис, здравствуйте! Хочу уточнить стоимость потолка.', ...lines,
+    return ['Здравствуйте! Подскажите, пожалуйста, сколько будет стоить монтаж по этому расчёту?', ...lines,
       'Предварительный расчёт на сайте — '+money(sum)+'. Стоимость самих светильников и люстр не включена.'].join('\n\n');
   }
 
@@ -303,7 +303,7 @@
       await navigator.clipboard.writeText(message);
       if (text.value !== message) return;
       copy.textContent = panelCopy.textContent = 'Скопировано';
-      status.textContent = help.textContent = 'Расчёт скопирован. Вставьте его в чат с Фанисом.';
+      status.textContent = help.textContent = 'Расчёт скопирован. Отправьте его нам в MAX или Telegram.';
       clearTimeout(copiedTimer);
       copiedTimer = setTimeout(clearFeedback,3500);
     } catch {

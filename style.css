@@ -77,7 +77,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 /* The client supplied a square logo and a horizontal layout reference. */
 .brand {width:130px;min-height:44px}
 .brand > svg {width:100%;height:auto}
-.phone {min-height:44px;order:1;gap:.7em;font-size:clamp(17px,1.32vw,22px);font-weight:650;letter-spacing:-.02em;white-space:nowrap}
+.header-actions {display:flex;order:1;align-items:center;gap:10px;white-space:nowrap}
+
+.phone {min-height:44px;font-weight:650}
 .phone svg {stroke-width:1.9;color:var(--accent)}
 nav {gap:clamp(18px,2.2vw,46px)}
 nav :is(a,button) {display:flex;align-items:center;font-size:clamp(14px,1.06vw,18px);font-weight:560;letter-spacing:-.01em;min-height:44px}
@@ -113,13 +115,9 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 }
 .primary:active,.viewer-nav button:active {transform:scale(.97)}
 
-@media(max-width:1279px){
-  nav {gap:1.55vw}
-  .phone {gap:.5em}
-}
 @media(max-width:1150px){
   :root {--header:62px}
-  .phone {order:0;margin-left:auto}
+  .header-actions {order:0;margin-left:auto}
   .menu {display:flex;margin:0 -8px 0 18px}
   .menu svg {width:32px;height:32px;stroke-width:1.9}
   nav {display:none;position:absolute;inset:100% 0 auto;background:var(--paper);width:auto;padding:5px var(--edge) 20px;box-shadow:0 18px 24px #22232612}
@@ -130,7 +128,6 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
   .menu[aria-expanded=true] use {display:block}
 }
 @media(max-width:760px){
-  .phone {font-size:clamp(15px,4.25vw,17px);min-height:44px;letter-spacing:-.025em}
   .menu {margin-left:clamp(6px,2.4vw,16px)}
   dialog {padding:34px 22px}
   dialog h2 {margin-right:24px}
@@ -401,7 +398,10 @@ dialog:is([data-active=photos],[data-active=types]) .call {display:none}
 :root {--space:clamp(48px,4.5vw,72px)}
 .header {border-bottom:1px solid var(--hair);gap:18px}
 nav {gap:clamp(15px,1.6vw,25px)}
-nav a {color:var(--muted)}
+nav a {color:var(--muted);white-space:nowrap}
+@media(min-width:1151px) and (max-width:1240px) {
+  nav {gap:14px}
+}
 nav :is(a,button) {font-size:14px;font-weight:500}
 .phone {
   font-size:15px;letter-spacing:0;padding-inline:14px;gap:8px;flex:none;
@@ -416,17 +416,19 @@ nav :is(a,button) {font-size:14px;font-weight:500}
 }
 .secondary {background:none;border-color:#8f978d;color:var(--action)}
 .secondary:hover {background:var(--stone)}
+.header-actions .secondary {min-height:44px;padding:0 14px;border-radius:3px}
 .call {display:flex;font-size:18px}
 .hero {
   display:grid;grid-template-columns:56% 38%;align-items:center;justify-content:space-between;
   padding:clamp(44px,4.7vw,74px) var(--edge)
 }
 h1,h2,h3,.solution-title,.project-title,.contact-phone {font:500 1em/1.04 var(--display);letter-spacing:-.015em}
-h1 {font-size:clamp(44px,5.95vw,86px);line-height:.99;letter-spacing:-.024em}
+h1 {font-size:clamp(38px,4.95vw,72px);line-height:1.01;letter-spacing:-.027em;text-wrap:balance}
 h1 em {display:block}
 h1 em,h2 em {color:var(--action)}
 .about-intro p,.feature p,.contact-inner p {font-size:clamp(16px,1.28vw,19px);line-height:1.62;color:var(--muted);max-width:44ch;margin-top:22px;text-wrap:pretty}
-.actions {display:flex;gap:12px;margin-top:clamp(24px,2vw,34px);text-align:center}
+.pitch p {max-width:49ch;margin-top:20px;font-size:clamp(16px,1.26vw,19px);line-height:1.55;color:var(--muted);text-wrap:pretty}
+.pitch .primary {margin-top:clamp(22px,2vw,32px)}
 .promises {margin:0;padding:0;list-style:none}
 .promises li {
   display:flex;align-items:center;gap:clamp(12px,1.1vw,18px);padding-block:clamp(14px,1.18vw,20px);
@@ -469,13 +471,28 @@ dialog[data-active=photos] h2 {font-size:26px}
 .project-title {display:block;font-size:clamp(22px,1.8vw,30px);margin-top:12px;text-wrap:pretty}
 #more-works:not([hidden]) {font-size:15px}
 .feature,#contacts {display:grid;grid-template-columns:38% 56%;justify-content:space-between;align-items:center}
-.comparison {margin:0}
+@media(min-width:761px) {
+  .feature-copy {align-self:start;padding-top:clamp(0px,7vw - 66px,40px)}
+}
+.light-options {display:grid;margin-top:clamp(18px,2vw,32px)}
+.light-options button {
+  min-height:46px;padding:clamp(10px,1vw,15px) 0;text-align:left;border-bottom:1px solid var(--hair);
+  color:var(--muted);font-size:clamp(16px,1.36vw,21px);letter-spacing:-.015em
+}
+.light-options button[aria-pressed=true] {color:var(--action);border-color:currentColor;font-weight:750}
+@media(hover:hover) {.light-options button:hover {color:var(--action);border-color:currentColor}}
+.comparison {margin:0;min-width:0}
+.comparison figcaption {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+#light-note {margin:0;max-width:65ch;font-size:clamp(15px,1.15vw,18px);line-height:1.45}
+.comparison {--thumb-height:clamp(52px,5vw,80px);--thumb-gap:14px}
+.comparison:has(.variants[hidden]) .light-example {aspect-ratio:auto;height:auto;padding-top:calc(56.25% + var(--thumb-height) + var(--thumb-gap))}
+.feature:has(.variants[hidden]) .light-example img {object-fit:cover}
 .light-example {width:100%;position:relative;display:block;aspect-ratio:16/9;cursor:zoom-in;background:var(--stone)}
 .light-example img {position:absolute;inset:0;object-fit:contain}
-.variants {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
-.variants button {min-width:0;height:clamp(52px,5vw,80px)}
+.variants {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:var(--thumb-gap)}
+.variants button {min-width:0;height:var(--thumb-height)}
 .variants [aria-pressed=true] {outline:2px solid var(--action);outline-offset:2px}
-.lighting-toggle {display:flex;margin-top:24px}
+.lighting-toggle {display:flex}
 .lighting-toggle button {font-size:15px;padding:12px 1.45em;border:1px solid var(--action);color:var(--action);min-height:46px}
 .lighting-toggle [aria-pressed=true] {color:white;background:var(--action)}
 #types,#contacts {background:var(--deep);color:var(--paper)}
@@ -516,7 +533,7 @@ dialog[data-active=photos] h2 {font-size:26px}
 }
 @media(max-width:660px) {
   #types-title {font-size:clamp(30px,9.6vw,46px)}
-  .catalog-switch {align-self:stretch;justify-content:space-between;gap:10px}
+  .catalog-switch {gap:24px}
   .catalog-switch button {font-size:clamp(14px,3.85vw,16px)}
   #types .choices {grid-template-columns:1fr;gap:0;margin-top:20px}
   .choices button + button {border-top:1px solid #496159;padding-top:16px;margin-top:16px}
@@ -541,10 +558,11 @@ dialog[data-active=photos] h2 {font-size:26px}
 .about-intro p {max-width:48ch;margin-top:16px}
 .about-note {grid-column:2;border-top:1px solid var(--hair);padding-top:clamp(16px,1.6vw,24px)}
 .about-note p {font:italic 500 clamp(24px,2.02vw,31px)/1.18 var(--display);color:var(--action);text-wrap:pretty}
-.byline,.master-call {display:flex;align-items:center}
-.byline {justify-content:space-between;margin-top:16px;gap:6px;flex-wrap:wrap}
-.byline span {font:500 clamp(28px,2.35vw,36px)/1 var(--display)}
-.master-call {color:var(--action);font-size:clamp(15px,1.26vw,18px);font-weight:650;gap:8px;min-height:44px}
+.master-call {
+  display:flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;
+  color:var(--action);font-size:clamp(15px,1.26vw,18px);font-weight:650;white-space:nowrap
+}
+.master-call span {margin-right:auto;font:500 clamp(23px,2.1vw,32px)/1 var(--display);color:var(--ink)}
 .master-call svg {width:18px;height:18px}
 .master-call:hover {text-decoration:underline;text-underline-offset:4px}
 .study {
@@ -601,7 +619,6 @@ dialog[data-active=photos] h2 {font-size:26px}
   .header {gap:0}
   .hero {grid-template-columns:54% 42%}
   .promises li {font-size:14px;padding-block:12px;gap:10px}
-  .actions>* {padding-inline:1em;font-size:14px}
   .steps {grid-template-columns:repeat(2,1fr)}
   .projects {grid-template-columns:repeat(2,minmax(0,1fr))}
   .faq-inner {display:block}
@@ -610,15 +627,17 @@ dialog[data-active=photos] h2 {font-size:26px}
 @media(max-width:760px) {
   :root {--space:34px;--edge:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--header:62px}
   .brand {width:clamp(96px,29vw,126px);flex-shrink:0}
-  .phone {font-size:clamp(14px,4vw,17px);padding-inline:10px;gap:6px}
+  .header-actions {gap:8px}
+  .header-actions :is(.secondary,.phone) {font-size:14px;padding-inline:10px}
+  .phone {gap:6px}
   .hero {display:flex;flex-direction:column;align-items:stretch;padding-block:32px 24px}
-  h1 {font-size:clamp(34px,10.6vw,70px);line-height:1.01}
+  h1 {font-size:clamp(30px,9.1vw,58px)}
   .promises {margin-top:18px}
   .promises li {padding-block:10px;font-size:clamp(13px,3.65vw,16px);gap:11px}
   .promises li:last-child {padding-bottom:0}
   .promises svg {width:21px;height:21px}
-  .actions {gap:8px;margin-top:20px}
-  .actions>* {flex:auto;padding:10px 5px;font-size:clamp(12px,3.45vw,16px);min-height:47px}
+  .pitch p {font-size:clamp(14px,3.9vw,17px);margin-top:14px;line-height:1.45}
+  .pitch .primary {margin-top:20px;width:100%;padding:12px 8px;font-size:clamp(14px,4vw,16px)}
   main h2,#works-title,#calc-heading,#faq-title,#contact-title {font-size:clamp(36px,9.8vw,52px)}
   .works-intro {align-items:start;gap:8px;margin-bottom:14px}
   .filters {gap:0 15px}
@@ -632,16 +651,19 @@ dialog[data-active=photos] h2 {font-size:26px}
   .frame img[src="images/angle.jpg"] {object-position:70% center}
   .feature,#contacts {display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .feature p,.about-intro p,.contact-inner p {margin-top:12px;font-size:15px;line-height:1.48}
-  .lighting-toggle {margin-top:16px}
+  .light-options {grid-template-columns:1fr 1fr;gap:0 14px;margin-top:12px}
+  .light-options button {font-size:clamp(13px,3.8vw,16px);line-height:1.25;padding:9px 0;text-wrap:balance}
+  .comparison figcaption {margin-top:12px}
+  .lighting-toggle {flex:1 0 100%}
   .lighting-toggle button {font-size:14px;flex:1}
-  .variants {gap:7px;margin-top:10px}
-  .variants button {height:clamp(44px,12vw,72px)}
+  .comparison {--thumb-height:clamp(44px,12vw,72px);--thumb-gap:10px}
+  .variants {gap:7px}
   #master {display:flex;flex-direction:column;gap:20px}
   .about-intro {align-self:stretch}
   .about-intro p {max-width:unset}
   .study {aspect-ratio:1.54}
   .about-note {border:0;padding:0}
-  .byline {margin-top:10px}
+  .master-call {margin-top:10px}
   .steps {gap:20px 14px;margin-top:22px}
   .steps li {font-size:14px;line-height:1.5;padding-top:10px}
   .steps h3 {font-size:24px;margin:8px 0}
@@ -657,23 +679,41 @@ dialog:has(#solution-note:not([hidden])) #full {height:min(60svh,calc(94svh - 26
   #solution-note {margin:10px var(--edge) 0;font-size:14px}
   dialog:has(#solution-note:not([hidden])) #full {height:auto;max-height:max(120px,calc(100dvh - 300px))}
 }
+.messengers {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 #contacts .chat-link {
-  display:inline-flex;align-items:center;justify-content:center;margin-top:22px;
-  padding:12px 24px;min-height:48px;background:var(--paper);color:var(--action);
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 18px;min-height:48px;background:var(--paper);color:var(--action);
   font-size:16px;font-weight:650;border-radius:2px
 }
 #contacts .chat-link:hover {background:var(--stone)}
-dialog .chat-link {display:flex;margin-top:10px}
-dialog[data-active=photos] .chat-link {display:none}
+dialog .messengers {margin-top:10px}
+dialog .chat-link {flex:1 0 auto;padding-inline:10px}
+dialog[data-active=photos] .messengers {display:none}
+@media(max-width:960px) {
+  #contacts .chat-link {font-size:14px;padding-inline:12px;flex:1 0 auto}
+}
+@media(max-width:420px) {
+  .messengers {display:grid;grid-template-columns:1fr}
+}
 @media(min-width:761px) and (max-width:870px) {
-  .actions>* {font-size:13px;padding-inline:8px}
   .works-intro {align-items:start}
 }
 
+@media(max-width:540px) {
+  .header {padding-inline:max(3.2vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+  /* Keep the original house mark visible beside both contact links. */
+  .brand {width:clamp(44px,12vw,56px);overflow:hidden}
+  .brand > svg {flex:none;width:calc(100% * 222 / 94)}
+  .brand g > svg:not(:first-child) {display:none}
+  .header-actions {gap:6px}
+  .header-actions :is(.secondary,.phone) {font-size:clamp(12px,3.65vw,15px);padding-inline:clamp(5px,2vw,10px);letter-spacing:-.015em}
+  .phone svg {display:none}
+  .menu {margin-left:2px;flex:none}
+}
 @media(max-width:359px) {
-  .brand {width:83px}
-  .phone {padding-inline:7px;gap:4px;letter-spacing:-.02em}
-  .menu {margin-left:3px}
+  .header-actions :is(.secondary,.phone) {padding-inline:4px;font-size:12px}
+  .master-call {gap:5px;font-size:14px}
+  .master-call span {font-size:20px}
 }
 
 /* Keep the price in view on shorter laptop screens. */

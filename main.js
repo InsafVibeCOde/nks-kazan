@@ -202,7 +202,36 @@ function chooseView(index) {
 }
 variants.forEach((button,i) => button.addEventListener('click', () => chooseView(i)));
 lightButtons.forEach(button => button.addEventListener('click', () => chooseView(button.dataset.light === 'on' ? 0 : 1)));
-example.addEventListener('click', () => openPanel('photos', views, chosen));
+const lightOptions = document.querySelector('.light-options');
+const topics = [...lightOptions.querySelectorAll('button')];
+const lightNote = document.querySelector('#light-note');
+const borzzNote = lightNote.textContent;
+const fittings = topics.slice(1).map(button => ({
+  category: 'Освещение', title: button.textContent, src: button.dataset.photo,
+  alt: button.dataset.alt, note: button.dataset.note
+}));
+let activeTopic = 0;
+topics.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    if (index === activeTopic) return;
+    activeTopic = index;
+    topics.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    document.querySelector('.variants').hidden = index !== 0;
+    document.querySelector('.lighting-toggle').hidden = index !== 0;
+    const photo = index === 0 ? views[chosen] : fittings[index - 1];
+    const img = example.querySelector('img');
+    switchPhoto(img, photo.src);
+    img.alt = photo.alt;
+    example.setAttribute('aria-label', 'Увеличить фото — ' + button.textContent);
+    lightNote.textContent = photo.note || borzzNote;
+    reveal(lightNote);
+  });
+});
+lightOptions.hidden = false;
+example.addEventListener('click', () => {
+  if (activeTopic === 0) openPanel('photos', views, chosen);
+  else openPanel('photos', fittings, activeTopic - 1);
+});
 
 const mobile = window.matchMedia('(max-width: 760px)');
 const moreWorks = document.querySelector('#more-works');
